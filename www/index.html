@@ -3,190 +3,357 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#3d2312">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="icon" type="image/png" href="assets/raya-emblem.png">
 <title>Raya Wood Works</title>
 <link rel="stylesheet" href="vendor/tabler/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --blue:#1F3864;--blue2:#2E75B6;--gold:#C9A227;--gold-ink:#2b2200;--sky:#BDD7EE;
-  --bg:#f5f3ee;--card:#fff;--line:#e7e2d6;--line2:#d9d3c4;--text:#1d1d1b;--sub:#6b6b66;--muted:#8a877f;
-  --due-bg:#FAEEDA;--due:#854F0B;--paid-bg:#EAF3DE;--paid:#27500A;--draft-bg:#F1EFE8;--draft:#444441;
-  --late-bg:#FCEBEB;--late:#791F1F;--info-bg:#EBF4FF;--info:#0C447C;--green:#0F6E56;--ok:#3B6D11;
-  --wa:#25D366;--wa-ink:#06381c;--red:#A32D2D;
+  --walnut:#2C1810;--walnut2:#3E2316;--walnut3:#5A3521;
+  --gold:#C88A36;--gold2:#DDA24A;--gold-light:#F2D28E;--gold-soft:#FBF1E1;--gold-ink:#2B180B;
+  --bg:#F7F3EC;--bg-soft:#EFE9DD;--card:#FFFFFF;--line:#ECE5D8;--line2:#DED5C5;
+  --text:#221610;--sub:#6F6155;--muted:#9A8C7E;
+  --due-bg:#FDF1DF;--due:#A65E11;--paid-bg:#E6F2EC;--paid:#256445;--draft-bg:#EFECE6;--draft:#5E574F;
+  --late-bg:#FBEAE8;--late:#A83226;--info-bg:#F4EDE2;--info:#5A3521;--green:#256445;--ok:#256445;
+  --wa:#1F6E4A;--wa-ink:#FFFFFF;--red:#A83226;
+  --shadow-sm:0 2px 10px rgba(44,24,16,.05),0 1px 2px rgba(44,24,16,.04);
+  --shadow-md:0 8px 24px rgba(44,24,16,.08),0 2px 6px rgba(44,24,16,.04);
+  --shadow-walnut:0 12px 28px rgba(44,24,16,.24),0 2px 8px rgba(44,24,16,.14);
+  --serif:Georgia,'Palatino Linotype','Book Antiqua','Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Tamil',Arial,sans-serif;
   --safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px);
 }
-html,body{background:var(--bg)}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Tamil',Arial,sans-serif;color:var(--text);font-size:14px;min-height:100vh;overscroll-behavior-y:none}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:var(--sans);font-size:14px;min-height:100vh;overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;line-height:1.4;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-align:inherit}
 input,textarea,select{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
+.num-tab{font-variant-numeric:tabular-nums}
 
-/* HEAD */
-/* Dark walnut wood grain (header + sidebar top) */
-.walnut{background-color:#4a2c17;background-image:repeating-linear-gradient(92deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),repeating-linear-gradient(88deg,rgba(0,0,0,.18) 0 1px,transparent 1px 14px),repeating-linear-gradient(90.6deg,rgba(255,220,170,.06) 0 3px,transparent 3px 37px),linear-gradient(180deg,#6b4226,#3d2312)}
-.head{position:sticky;top:0;z-index:50;color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.topbar{padding:calc(8px + var(--safe-top)) 6px 8px;display:flex;align-items:center;gap:2px;min-height:58px;max-width:760px;margin:0 auto}
-.topbar .title{flex:1;font-family:Georgia,'Times New Roman',serif;color:#F2D27A;letter-spacing:.3px;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
-.topbar .tag{font-size:12px;color:#e8d3b0;padding:0 10px;white-space:nowrap}
-.icon-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.icon-btn:active{background:rgba(255,255,255,.15)}
-.topbar .icon-btn{color:#f3e6cf}
-.brand{flex:1;display:flex;align-items:center;gap:10px;min-width:0;padding:0 4px}
-.brand img{width:38px;height:38px;border-radius:9px;object-fit:contain;background:#fff;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.brand .name{font-family:Georgia,'Times New Roman',serif;color:#F2D27A;font-size:18px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .sub{font-size:10.5px;letter-spacing:1.2px;color:#e8d3b0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
-.stepper{display:flex;align-items:center;gap:6px;padding:0 16px 12px;font-size:12.5px;color:#e8d3b0;max-width:760px;margin:0 auto}
-.stepper button{font-size:12.5px;white-space:nowrap;color:#e8d3b0}
-.stepper .on{color:#F2D27A;font-weight:700}
-.stepper .ln{flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:1px;min-width:12px}
-.stepper .ln.ok{background:var(--gold)}
+/* WOOD GRAIN SURFACES */
+.walnut{
+  background-color:var(--walnut);
+  background-image:
+    radial-gradient(ellipse 90% 70% at 88% 18%,rgba(200,138,54,.18),transparent 62%),
+    repeating-linear-gradient(93deg,rgba(255,224,175,.035) 0 2px,transparent 2px 11px),
+    repeating-linear-gradient(88deg,rgba(0,0,0,.16) 0 1px,transparent 1px 16px),
+    repeating-linear-gradient(91deg,rgba(221,162,74,.04) 0 3px,transparent 3px 41px),
+    linear-gradient(145deg,#432619 0%,#2C1810 62%,#23120C 100%);
+}
+.walnut-subtle{
+  background-color:var(--walnut);
+  background-image:
+    radial-gradient(ellipse 75% 80% at 100% 0%,rgba(200,138,54,.16),transparent 60%),
+    repeating-linear-gradient(91deg,rgba(255,232,196,.025) 0 2px,transparent 2px 14px),
+    linear-gradient(155deg,#3C2115 0%,#2A160E 100%);
+}
+
+/* HEADER */
+.head{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,243,236,.94);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:var(--text);
+  border-bottom:1px solid rgba(222,213,197,.7);
+}
+.topbar{padding:calc(10px + var(--safe-top)) 8px 10px;display:flex;align-items:center;gap:4px;min-height:60px;max-width:560px;margin:0 auto}
+.topbar .title-wrap{flex:1;min-width:0;padding:0 4px}
+.topbar .eyebrow{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.4px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .title{flex:1;font-family:var(--serif);color:var(--walnut);letter-spacing:-.2px;font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;line-height:1.15}
+.topbar .title-wrap .title{padding:0;font-size:19px}
+.topbar .title-wrap .title-lg{font-size:22px}
+.topbar .tag{font-size:11px;font-weight:600;color:var(--gold);background:var(--gold-soft);border:1px solid rgba(200,138,54,.25);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.icon-btn{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;color:var(--walnut);transition:background .15s,transform .12s}
+.icon-btn:active{background:var(--bg-soft);transform:scale(.94)}
+.icon-btn.round{border-radius:50%}
+.icon-btn.gold-ring{border:1.5px solid rgba(200,138,54,.55);color:var(--gold);background:rgba(251,241,225,.55);width:36px;height:36px;border-radius:50%;font-size:18px}
+.brand{flex:1;display:flex;align-items:center;gap:8px;min-width:0;padding:0 2px}
+.brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 3px 10px rgba(44,24,16,.22);border:1.5px solid rgba(200,138,54,.6)}
+.brand .name{font-family:var(--serif);color:var(--walnut);font-size:16.5px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}
+.brand .sub{font-size:9px;letter-spacing:.55px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;font-weight:600}
+.lang-pill{display:inline-flex;align-items:center;background:var(--bg-soft);border:1px solid var(--line2);border-radius:999px;padding:2px;gap:1px;flex-shrink:0}
+.lang-pill span{font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:999px;color:var(--sub);line-height:1;transition:all .16s}
+.lang-pill span.on{background:var(--walnut);color:#FFF8EC;box-shadow:0 1px 4px rgba(44,24,16,.24)}
+
+/* EDITOR STEPPER */
+.stepper{display:flex;align-items:center;gap:6px;padding:4px 16px 12px;font-size:12.5px;color:var(--sub);max-width:560px;margin:0 auto}
+.stepper button{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--muted);padding:4px 2px;border-radius:999px;transition:all .15s}
+.stepper .st-dot{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:1.5px solid var(--line2);background:var(--card);color:var(--sub)}
+.stepper .done{color:var(--paid)}
+.stepper .done .st-dot{background:var(--paid);border-color:var(--paid);color:#fff}
+.stepper .on{background:var(--gold);color:#fff;padding:4px 12px 4px 5px;box-shadow:0 3px 10px rgba(200,138,54,.3)}
+.stepper .on .st-dot{background:#fff;border-color:#fff;color:var(--gold)}
+.stepper .ln{flex:1;height:1.5px;background:var(--line2);border-radius:1px;min-width:10px}
+.stepper .ln.ok{background:rgba(37,100,69,.45)}
 
 /* LAYOUT */
-main{max-width:560px;margin:0 auto;padding:12px 12px 110px}
-body.editor main{padding-bottom:170px}
-.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-button.card:active,a.card:active{background:#faf8f3}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.b{font-weight:600}
+main{max-width:560px;margin:0 auto;padding:14px 14px calc(116px + var(--safe-bot))}
+body.editor main{padding-bottom:calc(184px + var(--safe-bot))}
+.card{display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px;margin-bottom:10px;box-shadow:var(--shadow-sm);transition:transform .12s ease,background .15s ease}
+button.card:active,a.card:active{background:#FCF9F4;transform:scale(.99)}
+.card-flush{padding:0;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.b{font-weight:700;color:var(--text)}
 .m{color:var(--sub);font-size:12.5px}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}
-.sec-h{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px;font-weight:600}
-.sec-h button{color:var(--blue2);font-size:13px;font-weight:500}
-.sec{color:var(--blue2);font-size:12px;font-weight:700;margin:18px 4px 6px;text-transform:uppercase;letter-spacing:.5px}
-.pill{font-size:11.5px;padding:2px 9px;border-radius:10px;white-space:nowrap;font-weight:500}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--walnut);letter-spacing:-.2px}
+.sec-h button{font-family:var(--sans);color:var(--gold);font-size:13px;font-weight:700;padding:4px 2px}
+.sec-lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sub);margin:18px 4px 9px}
+.sec{color:var(--gold);font-size:11.5px;font-weight:700;margin:18px 4px 8px;text-transform:uppercase;letter-spacing:.9px}
+
+/* HERO BALANCE CARD */
+.hero-card{border-radius:22px;padding:18px 18px 16px;color:#F7EFE2;margin-bottom:14px;box-shadow:var(--shadow-walnut);border:1px solid rgba(221,162,74,.45);position:relative;overflow:hidden}
+.hero-lbl{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#E7D8C3;font-weight:500}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--gold2);flex-shrink:0;box-shadow:0 0 0 3px rgba(221,162,74,.2)}
+.hero-val{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold-light);line-height:1.1;margin:8px 0 12px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.hero-val.gold{color:var(--gold2)}
+.hero-bar{height:8px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden;display:flex}
+.hero-bar .fill-gold{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .35s ease}
+.hero-bar .fill-sage{height:100%;background:#3A8C65;border-radius:0 999px 999px 0;transition:width .35s ease}
+.hero-sub{font-size:12px;color:#D8C7AE;margin-top:7px}
+.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,235,205,.14);margin-top:13px;padding-top:12px;font-size:12.5px;color:#D8C7AE}
+.hero-foot .hv{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hero-foot b{color:#FFF8EC;font-weight:700;font-variant-numeric:tabular-nums}
+.hero-foot i{color:var(--gold2);font-size:15px}
+
+/* KPI + QUICK ACTIONS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat .lbl-sm{font-size:12px;color:var(--sub);font-weight:500}
+.stat .v{font-size:21px;font-weight:800;margin-top:4px;color:var(--walnut);letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .hint{font-size:11.5px;margin-top:3px;font-weight:600;color:var(--sub)}
+.dot-amber{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:10px 8px;font-size:12.5px;font-weight:700;color:var(--walnut);box-shadow:var(--shadow-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .12s,background .15s}
+.quick-btn i{font-size:16px;color:var(--gold);flex-shrink:0}
+.quick-btn:active{background:var(--gold-soft);transform:scale(.97)}
+
+/* QUOTE & LIST CARDS */
+.q-card{padding:13px 14px}
+.q-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.q-left{min-width:0;flex:1}
+.q-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.q-title{font-size:15.5px;font-weight:700;color:var(--walnut);line-height:1.25}
+.q-amt{font-size:15.5px;font-weight:800;color:var(--walnut);font-variant-numeric:tabular-nums;line-height:1.25}
+.q-meta{font-size:12px;color:var(--sub);margin-top:3px}
+.q-row-chev{display:flex;align-items:center;gap:10px}
+.q-chev{color:var(--muted);font-size:18px;flex-shrink:0}
+.q-prog{height:4px;background:#F1EADF;border-radius:999px;overflow:hidden;margin-top:10px}
+.q-prog>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px}
+
+/* STATUS PILLS */
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.pill i{font-size:12px}
 .pill.due{background:var(--due-bg);color:var(--due)}
+.pill.due-solid{background:#9E5B13;color:#fff}
 .pill.paid{background:var(--paid-bg);color:var(--paid)}
+.pill.paid-solid{background:var(--paid);color:#fff}
 .pill.draft{background:var(--draft-bg);color:var(--draft)}
 .pill.late{background:var(--late-bg);color:var(--late)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.stat .v{font-size:19px;font-weight:700;margin-top:2px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.chip{border:1px solid var(--line2);background:#fff;border-radius:16px;padding:6px 12px;font-size:13px}
-.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px;color:var(--muted)}
-.search input{flex:1;border:none;outline:none;padding:11px 0;background:transparent;font-size:15px;color:var(--text);min-width:0}
-.empty{text-align:center;color:var(--sub);padding:36px 16px}
-.empty i{font-size:42px;display:block;margin-bottom:10px;color:var(--line2)}
-.av{width:42px;height:42px;border-radius:50%;background:var(--info-bg);color:var(--info);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:14px}
-.progress{height:8px;background:#efeae0;border-radius:4px;overflow:hidden}
-.progress>div{height:100%;background:var(--ok);border-radius:4px}
+.pill.gold{background:var(--gold-soft);color:var(--due)}
+
+/* CHIPS & SEARCH */
+.chips{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--walnut);white-space:nowrap;flex-shrink:0;box-shadow:0 1px 4px rgba(44,24,16,.04);transition:all .15s}
+.chip .cnt{color:var(--muted);font-weight:600}
+.chip.on{background:var(--walnut);color:#FFF8EC;border-color:var(--walnut)}
+.chip.on .cnt{color:#D9C6AE}
+.search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;margin-bottom:12px;color:var(--muted);box-shadow:var(--shadow-sm)}
+.search i{font-size:18px;flex-shrink:0}
+.search input{flex:1;border:none;outline:none;padding:12px 0;background:transparent;font-size:14.5px;color:var(--text);min-width:0}
+.search input::placeholder{color:var(--muted)}
+.summary-strip{font-size:12.5px;color:var(--sub);margin:2px 4px 10px;font-weight:500}
+.month-hdr{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sub);margin:14px 4px 8px}
+
+/* EMPTY STATE & AVATARS */
+.empty{text-align:center;color:var(--sub);padding:36px 20px;background:var(--card);border:1px dashed var(--line2);border-radius:20px;margin-top:8px}
+.empty>i{font-size:40px;display:block;margin-bottom:10px;color:var(--gold)}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:14px;color:#FFF8EC;background:var(--gold);letter-spacing:.3px}
+.av.tone-0{background:#A65E11}
+.av.tone-1{background:#256445}
+.av.tone-2{background:#5C3A21}
+.av.tone-3{background:#C88A36}
+.av.tone-4{background:#7A5129}
+.progress{height:7px;background:#EFE9DD;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;background:var(--paid);border-radius:999px;transition:width .3s ease}
+
+/* SEGMENTED TABS */
+.seg-pill{display:flex;background:var(--bg-soft);border-radius:999px;padding:4px;margin-bottom:12px;gap:3px}
+.seg-pill button{flex:1;padding:9px 10px;font-size:13.5px;font-weight:700;text-align:center;border-radius:999px;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .16s}
+.seg-pill button.on{background:var(--walnut);color:#FFF8EC;box-shadow:0 3px 10px rgba(44,24,16,.2)}
+.seg-pill .badge-num{background:rgba(255,255,255,.92);color:var(--walnut);font-size:11px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.seg-pill button:not(.on) .badge-num{background:rgba(44,24,16,.08);color:var(--sub)}
 
 /* FORMS */
 .field{margin-bottom:12px}
-.field label,.lbl{display:block;font-size:12.5px;color:var(--sub);margin-bottom:5px}
-.inp{width:100%;background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:11px 12px;font-size:16px;outline:none}
-.inp:focus{border-color:var(--blue2)}
-textarea.inp{resize:vertical;min-height:96px;line-height:1.5}
-.pct{width:70px;padding:7px 8px;font-size:15px;text-align:center}
+.field label,.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--walnut);margin-bottom:6px}
+.inp{width:100%;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:11px 13px;font-size:15.5px;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,138,54,.16)}
+textarea.inp{resize:vertical;min-height:116px;line-height:1.5}
+.pct{width:66px;padding:7px 8px;font-size:14.5px;text-align:center;border-radius:10px}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .sheet{overflow-x:hidden}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px;font-weight:600;font-size:15px;width:100%;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 16px;font-weight:700;font-size:14.5px;width:100%;text-align:center;transition:transform .12s,opacity .15s,box-shadow .15s}
 .btn:active{transform:scale(.98)}
 .btn i{font-size:19px}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-gold{background:var(--gold);color:var(--gold-ink)}
-.btn-wa{background:var(--wa);color:var(--wa-ink)}
-.btn-green{background:var(--green);color:#fff}
-.btn-soft{background:var(--info-bg);color:var(--info)}
+.btn-primary{background:var(--walnut);color:#FFF8EC;box-shadow:0 4px 12px rgba(44,24,16,.18)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#FFFDF8;box-shadow:0 5px 14px rgba(200,138,54,.32)}
+.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 5px 14px rgba(31,110,74,.26)}
+.btn-green{background:var(--paid);color:#fff;box-shadow:0 4px 12px rgba(37,100,69,.22)}
+.btn-soft{background:var(--gold-soft);color:var(--walnut);border:1px solid rgba(200,138,54,.28)}
 .btn-danger{background:var(--late-bg);color:var(--red)}
-.btn-line{background:#fff;border:1.5px solid var(--line2);color:var(--blue)}
-.dashed{display:block;width:100%;border:1.5px dashed var(--blue2);color:var(--blue2);border-radius:14px;padding:14px;text-align:center;font-weight:600;background:transparent}
-.link{color:var(--blue2);font-size:12.5px;font-weight:500}
-.toggle{width:46px;height:26px;background:#d9d3c4;border-radius:13px;position:relative;flex-shrink:0;transition:background .2s}
-.toggle.on{background:var(--blue)}
-.toggle::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.btn-line{background:var(--card);border:1.5px solid var(--line2);color:var(--walnut)}
+.dashed{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1.5px dashed var(--gold);color:var(--gold);border-radius:16px;padding:14px;text-align:center;font-weight:700;background:rgba(251,241,225,.45)}
+.link{color:var(--gold);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:3px}
+.toggle{width:46px;height:26px;background:#DDD4C6;border-radius:13px;position:relative;flex-shrink:0;transition:background .2s}
+.toggle.on{background:var(--gold)}
+.toggle::after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 4px rgba(44,24,16,.24)}
 .toggle.on::after{left:23px}
-.seg{display:flex;border:1.5px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
-.seg button{flex:1;padding:9px 0;font-size:14px;text-align:center;border-right:1px solid var(--line)}
-.seg button:last-child{border-right:none}
-.seg .on{background:var(--blue);color:#fff}
-.num{display:flex;align-items:center;border:1.5px solid var(--line2);border-radius:10px;background:#fff;overflow:hidden}
-.num button{width:44px;height:46px;font-size:22px;color:var(--blue);text-align:center;flex-shrink:0}
-.num button:active{background:var(--info-bg)}
-.num input{flex:1;min-width:0;border:none;text-align:center;font-size:17px;font-weight:600;outline:none;padding:10px 0;background:transparent}
-.calc{background:var(--info-bg);color:var(--info);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #f0ece2;width:100%}
+.seg{display:flex;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;padding:3px;gap:2px}
+.seg button{flex:1;padding:8px 4px;font-size:12.5px;font-weight:600;text-align:center;border-radius:999px;color:var(--sub);white-space:nowrap;transition:all .15s}
+.seg .on{background:var(--walnut);color:#FFF8EC;box-shadow:0 2px 6px rgba(44,24,16,.18)}
+.frac-seg{display:flex;background:var(--card);border:1px solid var(--line2);border-radius:10px;overflow:hidden;padding:2px;gap:2px;margin-top:6px}
+.frac-seg button{flex:1;padding:6px 0;font-size:13px;font-weight:700;text-align:center;border-radius:8px;color:var(--sub);transition:all .14s}
+.frac-seg .on{background:var(--gold);color:#fff}
+.num{display:flex;align-items:center;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);overflow:hidden}
+.num button{width:42px;height:44px;font-size:21px;font-weight:600;color:var(--walnut);background:#FAF7F1;text-align:center;flex-shrink:0;transition:background .12s}
+.num button:active{background:var(--gold-soft)}
+.num input{flex:1;min-width:0;border:none;text-align:center;font-size:17px;font-weight:800;outline:none;padding:9px 0;background:transparent;color:var(--walnut);font-variant-numeric:tabular-nums}
+.calc{background:var(--walnut);color:#F3E7D4;border-radius:14px;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;margin:14px 0;box-shadow:var(--shadow-md);font-variant-numeric:tabular-nums}
+.calc b{color:var(--gold2);font-size:19px;font-weight:800}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #F2ECE1;width:100%}
 .srow:last-child{border-bottom:none}
-.err{color:var(--red);font-size:12.5px;min-height:16px;margin:6px 0}
+.err{color:var(--red);font-size:12.5px;min-height:16px;margin:6px 0;font-weight:600}
 
-/* NAV + FOOT */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:3px solid var(--gold);box-shadow:0 -2px 10px rgba(0,0,0,.25);padding:6px 4px calc(8px + var(--safe-bot))}
-.bnav-in{display:flex;justify-content:space-around;align-items:flex-end;max-width:560px;margin:0 auto}
-.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:#d9c4a3;padding:2px 0}
-.bnav i{font-size:23px}
+/* FLOATING BOTTOM NAV */
+.bnav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-bot));
+  width:min(calc(100% - 22px),460px);z-index:45;
+  border-radius:32px;padding:8px 10px 9px;
+  box-shadow:0 12px 30px rgba(44,24,16,.34),0 2px 6px rgba(44,24,16,.2);
+  border:1px solid rgba(221,162,74,.25);
+}
+.bnav-in{display:flex;justify-content:space-around;align-items:center;gap:2px}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:#BFA98E;padding:4px 0;border-radius:14px;position:relative;transition:color .16s}
+.bnav i{font-size:21px}
 .bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-.bnav .on{color:#F2D27A;font-weight:700}
-.bnav .on i{text-shadow:0 0 8px rgba(242,210,122,.45)}
-.bnav .fab{flex:0 0 auto;width:58px;height:58px;border-radius:50%;background:linear-gradient(180deg,#e0bb45,#b8901c);color:#3d2312;justify-content:center;margin:-30px 6px 0;border:4px solid #4a2c17;box-shadow:0 0 0 2px var(--gold),0 3px 8px rgba(0,0,0,.35)}
-.bnav .fab i{font-size:28px}
-.footbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + var(--safe-bot))}
+.bnav .on{color:var(--gold2)}
+.bnav .on::before{content:'';position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--gold2)}
+.bnav .fab{
+  flex:0 0 auto;width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(160deg,#E6AE52 0%,var(--gold) 100%);
+  color:var(--walnut);justify-content:center;
+  margin:-18px 6px 0;
+  border:3px solid var(--walnut);
+  box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 0 1px rgba(242,210,142,.45);
+  transition:transform .14s ease;
+}
+.bnav .fab:active{transform:scale(.93)}
+.bnav .fab i{font-size:26px}
+.footbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:11px 14px calc(11px + var(--safe-bot));box-shadow:0 -6px 24px rgba(44,24,16,.08)}
 .footbar-in{max-width:560px;margin:0 auto}
 .mini-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
-.mini-actions button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--sub);padding:4px 0;border-radius:8px}
-.mini-actions button:active{background:var(--info-bg)}
-.mini-actions i{font-size:21px;color:var(--blue)}
+.mini-actions button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--sub);padding:5px 0;border-radius:10px}
+.mini-actions button:active{background:var(--gold-soft);color:var(--walnut)}
+.mini-actions i{font-size:20px;color:var(--walnut)}
 body.kb .bnav,body.kb .footbar{display:none}
 
 /* OVERLAYS */
-.scrim{position:fixed;inset:0;background:rgba(20,18,14,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim{position:fixed;inset:0;background:rgba(28,16,10,.48);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.show{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:#fff;z-index:90;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(82vw,310px);background:var(--bg);z-index:90;transform:translateX(-102%);transition:transform .24s cubic-bezier(.22,.68,0,1);display:flex;flex-direction:column;overflow-y:auto;box-shadow:8px 0 32px rgba(44,24,16,.2)}
 .drawer.show{transform:none}
-.drawer-head{color:#fff;border-bottom:3px solid var(--gold);padding:calc(22px + var(--safe-top)) 18px 16px}
-.drawer-head .b{font-family:Georgia,'Times New Roman',serif;color:#F2D27A}
-.drawer-head img{width:58px;height:58px;border-radius:12px;object-fit:contain;background:#fff;margin-bottom:10px;display:block}
-.dl{display:flex;align-items:center;gap:14px;padding:13px 20px;font-size:15px;width:calc(100% - 12px)}
-.dl i{font-size:21px;color:var(--sub)}
-.dl.on{background:var(--info-bg);color:var(--info);font-weight:700;border-radius:0 24px 24px 0}
-.dl.on i{color:var(--info)}
-.dl:active{background:#f4f1ea}
-.drawer-foot{margin-top:auto;padding:14px 20px calc(14px + var(--safe-bot));font-size:12.5px;color:var(--sub);border-top:1px solid var(--line)}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .22s ease;padding:10px 16px calc(16px + var(--safe-bot))}
+.drawer-head{color:#FFF8EC;border-bottom:2px solid var(--gold);padding:calc(24px + var(--safe-top)) 18px 18px}
+.drawer-head .b{font-family:var(--serif);color:var(--gold-light);font-size:19px}
+.drawer-head img{width:56px;height:56px;border-radius:14px;object-fit:cover;margin-bottom:10px;display:block;border:1.5px solid rgba(221,162,74,.65);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.dl{display:flex;align-items:center;gap:14px;padding:12px 18px;font-size:14.5px;font-weight:600;width:calc(100% - 16px);margin:2px 8px;border-radius:14px;color:var(--walnut);transition:background .15s}
+.dl i{font-size:20px;color:var(--sub)}
+.dl.on{background:var(--gold-soft);color:var(--walnut);font-weight:700}
+.dl.on i{color:var(--gold)}
+.dl:active{background:var(--bg-soft)}
+.drawer-foot{margin-top:auto;padding:14px 18px calc(16px + var(--safe-bot));font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--card);border-radius:26px 26px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .24s cubic-bezier(.22,.68,0,1);padding:10px 16px calc(18px + var(--safe-bot));box-shadow:0 -10px 36px rgba(44,24,16,.2)}
 .sheet.show{transform:none}
 .sheet-in{max-width:560px;margin:0 auto}
-.grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 12px}
-.sheet h3{font-size:17px;margin-bottom:12px}
+.grab{width:42px;height:4px;border-radius:999px;background:var(--line2);margin:0 auto 14px}
+.sheet h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--walnut);margin-bottom:12px}
 
-/* SETTINGS TILES */
+/* SETTINGS TILES + LIST */
+.biz-hero{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;color:#FFF8EC;margin-bottom:14px;box-shadow:var(--shadow-walnut);border:1px solid rgba(221,162,74,.45);text-align:left;width:100%}
+.biz-hero img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex-shrink:0;border:1.5px solid rgba(221,162,74,.7);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.biz-hero .b-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--gold-light);line-height:1.25;overflow-wrap:break-word}
+.biz-hero .b-sub{font-size:12px;color:#E0CEB5;margin-top:2px}
+.edit-pill{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,235,205,.22);color:#FFF8EC;font-size:11.5px;font-weight:600}
 .tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;width:100%;overflow:hidden;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:96px}
-.tile:active{background:#faf8f3}
-.tile i{font-size:24px;margin-bottom:2px}
-.tile b{font-size:14px;font-weight:600}
-.tile-v{color:var(--sub);font-size:12.5px;line-height:1.35;width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
-.tile-hero{display:flex;align-items:center;gap:12px;text-align:left}
-.tile-hero img{width:50px;height:50px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);flex-shrink:0}
+.tile{display:flex;align-items:center;gap:9px;min-width:0;width:100%;overflow:hidden;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px;box-shadow:var(--shadow-sm);min-height:76px;transition:transform .12s,background .15s}
+.tile:active{background:#FCF9F4;transform:scale(.98)}
+.ico-well{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;background:var(--bg-soft);color:var(--walnut)}
+.ico-well.warm{background:var(--gold-soft);color:var(--due)}
+.ico-well.sage{background:var(--paid-bg);color:var(--paid)}
+.ico-well.danger{background:var(--late-bg);color:var(--red)}
+.tile-txt{min-width:0;flex:1}
+.tile b{display:block;font-size:13px;font-weight:700;color:var(--walnut);line-height:1.2}
+.tile-v{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--sub);font-size:11px;line-height:1.3;margin-top:2px;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+.slist-item{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:9px;box-shadow:var(--shadow-sm);text-align:left;transition:transform .12s,background .15s;overflow:hidden}
+.slist-item:active{background:#FCF9F4;transform:scale(.99)}
+.slist-item .sl-mid{flex:1;min-width:0;font-size:14.5px;font-weight:700;color:var(--walnut);line-height:1.25}
+.slist-item .sl-mid small{display:block;font-size:11.5px;font-weight:500;color:var(--sub);margin-top:2px;line-height:1.3;white-space:normal}
+.slist-item .sl-mid small.ok{color:var(--paid);font-weight:600}
+.slist-item .sl-mid small.warn{color:var(--due);font-weight:600}
+.slist-item.danger .sl-mid{color:var(--red)}
+.status-pill-inline{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--bg-soft);color:var(--sub);white-space:nowrap;flex-shrink:0;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+.status-pill-inline.ok{background:var(--paid-bg);color:var(--paid)}
+.status-pill-inline.warn{background:var(--due-bg);color:var(--due)}
+.status-pill-inline .sdot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+
 /* REPORTS */
-.bars{display:flex;gap:8px;align-items:stretch;height:170px;margin-top:8px}
-.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bar-pair{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
-.bar{width:38%;border-radius:4px 4px 0 0;min-height:2px}
-.bar.q{background:var(--blue)}.bar.r{background:var(--ok)}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:8px}
-.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.chart-area{position:relative;height:146px;margin-top:14px;padding-left:38px}
+.chart-grid{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.chart-gl{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1;transform:translateY(50%)}
+.chart-gl:first-child{transform:translateY(-20%)}
+.chart-gl:last-child{transform:translateY(45%)}
+.chart-gl::after{content:'';flex:1;height:1px;background:#EFE9DD}
+.bars{position:relative;z-index:1;display:flex;gap:6px;align-items:flex-end;height:100%;padding-bottom:1px}
+.bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar-pair{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.bar{width:11px;border-radius:5px 5px 0 0;transition:height .3s ease}
+.bar.q{background:var(--walnut)}.bar.r{background:var(--paid)}
+.chart-labels{display:flex;gap:6px;padding-left:38px;margin-top:8px}
+.chart-labels span{flex:1;text-align:center;font-size:11px;color:var(--sub);font-weight:500}
+.legend{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--sub);margin-top:12px;font-weight:500}
+.legend span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.rank-badge{width:24px;height:24px;border-radius:7px;background:var(--gold);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* CUSTOMER DETAIL */
+.cust-act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 8px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:12.5px;font-weight:700;margin:0}
+.cust-act:active{transform:scale(.97);background:var(--gold-soft)}
+.cust-act i{font-size:22px}
 
 /* A4 */
 #a4-off{position:fixed;left:-9999px;top:0;width:794px;background:#fff;font-family:Arial,sans-serif;pointer-events:none}
 #a4-page{width:794px;min-height:1123px;padding:50px;display:flex;flex-direction:column}
-.thumb{width:72px;height:102px;overflow:hidden;border:1px solid var(--line2);border-radius:4px;background:#fff;flex-shrink:0;position:relative}
+.thumb{width:72px;height:102px;overflow:hidden;border:1px solid var(--line2);border-radius:8px;background:#fff;flex-shrink:0;position:relative;box-shadow:0 3px 10px rgba(44,24,16,.1)}
 .thumb>div{width:794px;min-height:1123px;display:flex;flex-direction:column;transform:scale(.0907);transform-origin:0 0;position:absolute;top:0;left:0;padding:50px;font-family:Arial,sans-serif}
-.pv-box{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#fff}
+.pv-box{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
 .pv-box>div{width:794px;min-height:1123px;display:flex;flex-direction:column;padding:50px;transform-origin:0 0;position:absolute;top:0;left:0;font-family:Arial,sans-serif}
 
-.toast{position:fixed;bottom:calc(100px + var(--safe-bot));left:50%;transform:translateX(-50%) translateY(30px);opacity:0;background:#1d1d1b;color:#fff;padding:10px 20px;border-radius:24px;font-size:13.5px;z-index:120;transition:all .25s;max-width:90vw;text-align:center;pointer-events:none}
+.toast{position:fixed;bottom:calc(104px + var(--safe-bot));left:50%;transform:translateX(-50%) translateY(24px);opacity:0;background:var(--walnut);color:#FFF8EC;padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;z-index:120;transition:all .24s;max-width:90vw;text-align:center;pointer-events:none;box-shadow:0 8px 22px rgba(44,24,16,.3);border:1px solid rgba(221,162,74,.35)}
+body.editor .toast{bottom:calc(154px + var(--safe-bot))}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.status-line{font-size:12.5px;color:var(--sub);text-align:center;min-height:16px;margin-top:6px}
+.status-line{font-size:12px;color:var(--sub);text-align:center;min-height:14px;margin-top:4px}
 </style>
 <script type="module" src="vendor/native-plugins.js"></script>
 </head>
 <body>
-<div class="head walnut" id="head"><div class="topbar" id="topbar"></div><div class="stepper" id="stepper" style="display:none"></div></div>
+<div class="head" id="head"><div class="topbar" id="topbar"></div><div class="stepper" id="stepper" style="display:none"></div></div>
 <main id="view"></main>
 <div class="footbar" id="footbar" style="display:none"><div class="footbar-in" id="footbar-in"></div></div>
-<nav class="bnav walnut" id="bnav"><div class="bnav-in" id="bnav-in"></div></nav>
+<nav class="bnav walnut-subtle" id="bnav"><div class="bnav-in" id="bnav-in"></div></nav>
 <div class="scrim" id="scrim" onclick="closeOverlay()"></div>
 <aside class="drawer" id="drawer" aria-label="Menu"></aside>
 <div class="sheet" id="sheet" role="dialog"></div>
@@ -258,7 +425,16 @@ en:{
   contactsSub:'Printed at the top of every PDF, in this order (up to 3).',taxSub:'Default for new quotations. Each quotation can still change it.',numberSub:'The next new quotation gets this number.',languageSub:'App and PDF language',settingSaved:'Saved · new PDFs use this',pctInvalid:'Enter a percentage from 0 to 100.',numberInvalid:'Enter a number from 1.',
   autoTitle:'Automatic backup',autoSub:'Choose a folder once. After every change the app saves {f} there, replacing the old copy.',autoChoose:'Choose backup folder',autoChange:'Change folder',autoNow:'Back up now',autoOff:'Turn off automatic backup',autoOffConfirm:'Stop automatic backup? The last backup file stays in the folder.',
   autoSaved:'Backup saved',autoFailed:'Automatic backup failed',autoLast:'Auto backup {t}',autoNever:'On · not saved yet',autoOffState:'Off',autoOnlyApp:'Works in the installed Android app.',autoLost:'Folder permission was removed. Choose the folder again.',
-  autoHint:'Tip: choose Documents (or a new folder in it). After reinstalling the app, choose the same folder again. This copy stays on the phone, so also share a backup file to WhatsApp or Drive now and then.'
+  autoHint:'Tip: choose Documents (or a new folder in it). After reinstalling the app, choose the same folder again. This copy stays on the phone, so also share a backup file to WhatsApp or Drive now and then.',
+  pendingSites:'Pending sites',nSites:'{n} sites',oneSite:'1 site',thisMonth:'This month',nQuotesShort:'{n} quotes',oneQuoteShort:'1 quote',
+  qaNewQuote:'New quote',qaRecordPay:'Record pay',qaReports:'Reports',collectedThisMonth:'{p}% collected this month',
+  collectedOf:'₹{got} collected of ₹{tot} quoted',balanceToCollect:'Balance to collect · {n} sites',balanceToCollectOne:'Balance to collect · 1 site',
+  customerSummary:'Customer summary',priceBreakdown:'Price breakdown',grandTotal:'Grand Total',walnutPdf:'Walnut Letterhead PDF',pdfQrSub:'Includes UPI scan-to-pay QR',pdfNoQrSub:'Tap to view full A4 page',viewFullPage:'View full page',
+  bizPdfSec:'Business & PDF',appSafetySec:'App & safety',editProfile:'Edit profile',upiActive:'Scan to pay active',upToDate:'Up to date',
+  collectionRate:'Collection rate',custStats:'{n} customers · ₹{d} due',custStatsOne:'1 customer · ₹{d} due',shareWA:'Share on WhatsApp',
+  pickPendingQuote:'Pick quotation to record payment',allPaid:'All quotations are paid.',nItemsShort:'{n} items',oneItemShort:'1 item',
+  itemTypeLbl:'Item type',unitLbl:'Unit of measurement',brandTag:'Raya Wood Works',langPair:'English / தமிழ்',autoBackupShort:'Auto backup',
+  clearAllShort:'Clear all quotations',recentQuotes:'Recent quotations'
 },
 ta:{
   navHome:'முகப்பு',navQuotes:'விலைகள்',navCustomers:'நபர்கள்',navPayments:'கட்டணம்',
@@ -319,7 +495,16 @@ ta:{
   contactsSub:'ஒவ்வொரு PDF-இன் மேலும் இந்த வரிசையில் வரும் (3 வரை).',taxSub:'புதிய விலைப்புள்ளிகளுக்கான இயல்பு. ஒவ்வொரு விலைப்புள்ளியிலும் மாற்றலாம்.',numberSub:'அடுத்த புதிய விலைப்புள்ளிக்கு இந்த எண் வரும்.',languageSub:'App மற்றும் PDF மொழி',settingSaved:'சேமிக்கப்பட்டது · இனி வரும் PDF-களில் வரும்',pctInvalid:'0 முதல் 100 வரை சதவீதம் உள்ளிடவும்.',numberInvalid:'1 அல்லது அதற்கு மேல் எண் உள்ளிடவும்.',
   autoTitle:'தானியங்கி காப்பு',autoSub:'ஒரு முறை folder-ஐத் தேர்வு செய்யுங்கள். ஒவ்வொரு மாற்றத்துக்குப் பிறகும் {f} அங்கே சேமிக்கப்படும், பழைய நகல் மாற்றப்படும்.',autoChoose:'காப்பு folder-ஐத் தேர்வு செய்',autoChange:'Folder மாற்று',autoNow:'இப்போது காப்பெடு',autoOff:'தானியங்கி காப்பை அணை',autoOffConfirm:'தானியங்கி காப்பை நிறுத்தவா? கடைசி காப்பு கோப்பு folder-ல் இருக்கும்.',
   autoSaved:'காப்பு சேமிக்கப்பட்டது',autoFailed:'தானியங்கி காப்பு தோல்வி',autoLast:'தானியங்கி காப்பு {t}',autoNever:'இயக்கத்தில் · இன்னும் சேமிக்கவில்லை',autoOffState:'அணைப்பு',autoOnlyApp:'Install செய்த Android app-ல் வேலை செய்யும்.',autoLost:'Folder அனுமதி நீக்கப்பட்டது. மீண்டும் folder-ஐத் தேர்வு செய்யவும்.',
-  autoHint:'குறிப்பு: Documents (அல்லது அதில் புதிய folder) தேர்வு செய்யவும். App-ஐ மீண்டும் install செய்தால் அதே folder-ஐ மீண்டும் தேர்வு செய்யவும். இந்த நகல் கைபேசியிலேயே இருக்கும், அதனால் அவ்வப்போது காப்பு கோப்பை WhatsApp அல்லது Drive-க்கும் பகிருங்கள்.'
+  autoHint:'குறிப்பு: Documents (அல்லது அதில் புதிய folder) தேர்வு செய்யவும். App-ஐ மீண்டும் install செய்தால் அதே folder-ஐ மீண்டும் தேர்வு செய்யவும். இந்த நகல் கைபேசியிலேயே இருக்கும், அதனால் அவ்வப்போது காப்பு கோப்பை WhatsApp அல்லது Drive-க்கும் பகிருங்கள்.',
+  pendingSites:'நிலுவை தளங்கள்',nSites:'{n} தளங்கள்',oneSite:'1 தளம்',thisMonth:'இந்த மாதம்',nQuotesShort:'{n} விலைகள்',oneQuoteShort:'1 விலை',
+  qaNewQuote:'புதிய விலை',qaRecordPay:'கட்டணம்',qaReports:'அறிக்கை',collectedThisMonth:'இந்த மாதம் {p}% வசூல்',
+  collectedOf:'மொத்தம் ₹{tot}-ல் ₹{got} வசூல்',balanceToCollect:'வசூலிக்க வேண்டியது · {n} தளங்கள்',balanceToCollectOne:'வசூலிக்க வேண்டியது · 1 தளம்',
+  customerSummary:'வாடிக்கையாளர் விவரம்',priceBreakdown:'விலை விவரம்',grandTotal:'மொத்த தொகை',walnutPdf:'வால்நட் PDF விலைப்புள்ளி',pdfQrSub:'UPI QR code உடன்',pdfNoQrSub:'முழு A4 பக்கத்தைப் பார்க்க',viewFullPage:'முழுப் பக்கம்',
+  bizPdfSec:'வணிகம் & PDF',appSafetySec:'App & பாதுகாப்பு',editProfile:'விவரம் திருத்து',upiActive:'UPI QR இயக்கத்தில்',upToDate:'சமீபத்தியது',
+  collectionRate:'வசூல் விகிதம்',custStats:'{n} வாடிக்கையாளர் · ₹{d} நிலுவை',custStatsOne:'1 வாடிக்கையாளர் · ₹{d} நிலுவை',shareWA:'WhatsApp-ல் பகிர்',
+  pickPendingQuote:'கட்டணம் பதிவு செய்ய விலைப்புள்ளி தேர்வு',allPaid:'எல்லா விலைப்புள்ளிகளும் செலுத்தப்பட்டன.',nItemsShort:'{n} பொருட்கள்',oneItemShort:'1 பொருள்',
+  itemTypeLbl:'பொருள் வகை',unitLbl:'அளவீட்டு அலகு',brandTag:'Raya Wood Works',langPair:'English / தமிழ்',autoBackupShort:'தானியங்கி காப்பு',
+  clearAllShort:'எல்லாவற்றையும் அழி',recentQuotes:'சமீபத்திய விலைப்புள்ளிகள்'
 }};
 const TYPE_DEFAULTS={en:['Wardrobe','Kitchen','Cot','Door','TV unit','Pooja unit'],ta:['அலமாரி','சமையலறை','கட்டில்','கதவு','TV யூனிட்','பூஜை அறை']};
 const PAY_MODES=['cash','upi','bank','cheque'];
@@ -502,12 +687,12 @@ function navFromDrawer(path){
 }
 function renderDrawer(){
   const items=[['home','ti-home','home'],['quotes','ti-file-text','quotations'],['customers','ti-users','customers'],['payments','ti-cash','payments'],['reports','ti-chart-bar','reports']];
-  const items2=[['backup','ti-device-floppy','backup'],['settings','ti-settings','settings']];
+  const items2=[['backup','ti-cloud-upload','backup'],['settings','ti-settings','settings']];
   const link=([r,ic,l])=>`<button class="dl ${route===r?'on':''}" onclick="navFromDrawer('${r}')"><i class="ti ${ic}"></i>${esc(t(l))}</button>`;
   document.getElementById('drawer').innerHTML=`
-    <div class="drawer-head walnut"><img src="assets/raya-emblem.png" alt=""><div class="b" style="font-size:19px">Raya Wood Works</div><div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#e8d3b0;margin-top:3px">${esc(settings.bizTag||t('bizSub'))}</div></div>
-    <div style="padding-top:8px">${items.map(link).join('')}
-    <div style="border-top:1px solid var(--line);margin:6px 0"></div>${items2.map(link).join('')}
+    <div class="drawer-head walnut"><img src="assets/raya-emblem.png" alt=""><div class="b">Raya Wood Works</div><div style="font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#DECBA9;margin-top:3px">${esc(settings.bizTag||t('bizSub'))}</div></div>
+    <div style="padding:10px 0">${items.map(link).join('')}
+    <div style="border-top:1px solid var(--line);margin:8px 16px"></div>${items2.map(link).join('')}
     <button class="dl" onclick="setLanguage(language==='ta'?'en':'ta')"><i class="ti ti-language"></i>${language==='ta'?'English':'தமிழ்'}</button></div>
     <div class="drawer-foot"><i class="ti ti-device-floppy"></i> ${esc(backupStatusText())}</div>`;
 }
@@ -537,37 +722,98 @@ function renderBottomNav(r){
   const btn=(id,ic,l)=>`<button class="${active===id?'on':''}" onclick="go('${id}')"><i class="ti ${ic}"></i><span>${esc(t(l))}</span></button>`;
   document.getElementById('bnav-in').innerHTML=btn('home','ti-home','navHome')+btn('quotes','ti-file-text','navQuotes')+
     `<button class="fab" onclick="newQuote()" aria-label="${esc(t('newQuotation'))}"><i class="ti ti-plus"></i></button>`+
-    btn('customers','ti-users','navCustomers')+btn('payments','ti-cash','navPayments');
+    btn('customers','ti-users','navCustomers')+btn('payments','ti-credit-card','navPayments');
 }
-function topMenu(title,right=''){return `<button class="icon-btn" onclick="openDrawer()" aria-label="${esc(t('menu'))}"><i class="ti ti-menu-2"></i></button><div class="title">${esc(title)}</div>${right}`}
-function topBrand(right){return `<button class="icon-btn" onclick="openDrawer()" aria-label="${esc(t('menu'))}"><i class="ti ti-menu-2"></i></button><div class="brand"><img src="assets/raya-emblem.png" alt=""><div style="min-width:0"><div class="name">Raya Wood Works</div><div class="sub">${esc(settings.bizTag||t('bizSub'))}</div></div></div>${right}`}
-function topBack(title,right='',action='history.back()',icon='ti-arrow-left'){return `<button class="icon-btn" onclick="${action}" aria-label="${esc(t('back'))}"><i class="ti ${icon}"></i></button><div class="title">${esc(title)}</div>${right}`}
-function statusPill(e,showAmount){
+function topMenu(title,right='',eyebrow=''){
+  const mid=eyebrow?`<div class="title-wrap"><div class="eyebrow">${esc(eyebrow)}</div><div class="title title-lg">${esc(title)}</div></div>`:`<div class="title">${esc(title)}</div>`;
+  return `<button class="icon-btn" onclick="openDrawer()" aria-label="${esc(t('menu'))}"><i class="ti ti-menu-2"></i></button>${mid}${right}`;
+}
+function langTogglePill(){
+  return `<button class="lang-pill" onclick="setLanguage(language==='ta'?'en':'ta')" aria-label="${esc(t('language'))}"><span class="${language==='en'?'on':''}">EN</span><span class="${language==='ta'?'on':''}">த</span></button>`;
+}
+function topBrand(right){return `<button class="icon-btn" onclick="openDrawer()" aria-label="${esc(t('menu'))}"><i class="ti ti-menu-2"></i></button><div class="brand"><img src="assets/raya-emblem.png" alt=""><div style="min-width:0"><div class="name">Raya Wood Works</div><div class="sub">${esc(settings.bizTag||t('bizSub'))}</div></div></div>${langTogglePill()}${right}`}
+function topBack(title,right='',action='history.back()',icon='ti-arrow-left',eyebrow=''){
+  const mid=eyebrow?`<div class="title-wrap"><div class="eyebrow">${esc(eyebrow)}</div><div class="title">${esc(title)}</div></div>`:`<div class="title">${esc(title)}</div>`;
+  return `<button class="icon-btn" onclick="${action}" aria-label="${esc(t('back'))}"><i class="ti ${icon}"></i></button>${mid}${right}`;
+}
+function statusPill(e,showAmount,solid=false){
   const st=statusOf(e);
-  if(st==='due')return `<span class="pill due">${showAmount?'₹'+fmt(entryBalance(e))+' '+esc(t('dueSuffix')):esc(t('due'))}</span>`;
-  return `<span class="pill ${st}">${esc(t(st))}</span>`;
+  if(st==='due')return `<span class="pill ${solid?'due-solid':'due'}">${showAmount?'₹'+fmt(entryBalance(e))+' '+esc(t('dueSuffix')):esc(t('due'))}</span>`;
+  if(st==='paid')return `<span class="pill ${solid?'paid-solid':'paid'}">${solid?'<i class="ti ti-check"></i>':''}${esc(t('paid'))}</span>`;
+  return `<span class="pill draft">${esc(t('draft'))}</span>`;
 }
-function quoteCard(e,showAmount){
-  return `<button class="card" data-id="${esc(e.id)}" onclick="openQuote(this.dataset.id)">
-    <div class="row"><span class="b ell">${esc(e.name||'-')}</span><span class="b">₹${fmt(e.total)}</span></div>
-    <div class="row mt4"><span class="m ell">${esc(e.quotNo||'')} · ${esc(e.place||fmtDate(entryCreated(e)))}</span>${statusPill(e,showAmount)}</div></button>`;
+function quoteCard(e,showAmount,opts={}){
+  const items=(e.items||[]).length;
+  const metaParts=[e.quotNo||'',e.place||fmtDate(entryCreated(e))];
+  if(opts.showDate)metaParts[1]=[e.place,fmtDate(entryCreated(e),{day:'numeric',month:'short'})].filter(Boolean).join(' · ');
+  else if(items&&!e.draft)metaParts.push(countLabel(items,'oneItemShort','nItemsShort'));
+  else if(e.draft)metaParts.push(t('draft'));
+  const st=statusOf(e),paid=entryPaid(e),tot=+e.total||0;
+  const pct=st==='due'&&tot>0&&paid>0?Math.min(96,Math.round(paid/tot*100)):0;
+  return `<button class="card q-card" data-id="${esc(e.id)}" onclick="openQuote(this.dataset.id)">
+    <div class="q-row-chev">
+      <div class="q-left">
+        <div class="q-top">
+          <div class="q-left"><div class="q-title ell">${esc(e.name||'-')}</div><div class="q-meta ell">${esc(metaParts.filter(Boolean).join(' · '))}</div></div>
+          <div class="q-right"><div class="q-amt">₹${fmt(tot)}</div>${statusPill(e,showAmount,!!opts.solid)}</div>
+        </div>
+        ${opts.bar&&pct>0?`<div class="q-prog"><div style="width:${pct}%"></div></div>`:''}
+      </div>
+      ${opts.chev?'<i class="ti ti-chevron-right q-chev"></i>':''}
+    </div></button>`;
 }
-function emptyState(icon,title,sub,action){return `<div class="empty"><i class="ti ${icon}"></i><div class="b" style="color:var(--text);margin-bottom:4px">${esc(title)}</div>${sub?`<div>${esc(sub)}</div>`:''}${action||''}</div>`}
+function emptyState(icon,title,sub,action){return `<div class="empty"><i class="ti ${icon}"></i><div class="b" style="color:var(--walnut);font-size:15.5px;margin-bottom:4px">${esc(title)}</div>${sub?`<div class="m">${esc(sub)}</div>`:''}${action||''}</div>`}
+
+// Quick payment picker from Home
+function openQuickPaymentPicker(){
+  const pending=quotes.filter(e=>!e.draft&&entryBalance(e)>0.5).sort((a,b)=>entryBalance(b)-entryBalance(a));
+  if(!pending.length){toast(t('allPaid'));return}
+  openSheet(`<h3>${esc(t('pickPendingQuote'))}</h3>${pending.map(e=>`<button class="card q-card" data-id="${esc(e.id)}" onclick="openPayForQuote(this.dataset.id)">
+    <div class="q-top"><div class="q-left"><div class="q-title ell">${esc(e.name||'-')}</div><div class="q-meta ell">${esc([e.quotNo,e.place].filter(Boolean).join(' · '))}</div></div>
+    <div class="q-right"><div class="q-amt" style="color:var(--due)">₹${fmt(entryBalance(e))}</div><span class="pill due">${esc(t('due'))}</span></div></div></button>`).join('')}`);
+}
+function openPayForQuote(id){
+  const e=findQuote(id);if(!e)return;
+  if(overlay)hideOverlay();
+  q=quoteFromEntry(e);markClean();
+  go('edit/3');
+  setTimeout(()=>openPaymentSheet(),90);
+}
 
 // ── HOME ──
 function pageHome(){
   const now=new Date(),mk=monthKey(now),real=quotes.filter(e=>!e.draft);
   const quoted=real.filter(e=>monthKey(entryCreated(e))===mk).reduce((s,e)=>s+(+e.total||0),0);
   const toCollect=real.reduce((s,e)=>s+entryBalance(e),0);
+  const pendingSites=real.filter(e=>entryBalance(e)>0.5).length;
   const count=quotes.filter(e=>monthKey(entryCreated(e))===mk).length;
   const received=allPayments().filter(p=>{const d=new Date(p.date);return !isNaN(d)&&monthKey(d)===mk}).reduce((s,p)=>s+(+p.amount||0),0);
+  const totalReal=real.reduce((s,e)=>s+(+e.total||0),0),totalGot=real.reduce((s,e)=>s+entryPaid(e),0);
+  const colPct=quoted>0?Math.min(100,Math.round(received/quoted*100)):(totalReal>0?Math.min(100,Math.round(totalGot/totalReal*100)):0);
   const recent=[...quotes].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))||(+b.id-+a.id)).slice(0,5);
-  const stat=(l,v,c)=>`<div class="stat"><div class="m">${esc(t(l))}</div><div class="v" style="${c?'color:'+c:''}">${v}</div></div>`;
   return {
     top:topBrand(`<button class="icon-btn" onclick="go('quotes');setTimeout(()=>document.getElementById('q-search')?.focus(),60)" aria-label="${esc(t('search'))}"><i class="ti ti-search"></i></button>`),
-    body:`<div class="stats">${stat('quotedMonth','₹'+fmt(quoted))}${stat('toCollect','₹'+fmt(toCollect),'var(--due)')}${stat('quotesMonth',count)}${stat('receivedMonth','₹'+fmt(received),'var(--paid)')}</div>
-      <div class="sec-h"><span>${esc(t('recent'))}</span>${quotes.length?`<button onclick="go('quotes')">${esc(t('seeAll'))}</button>`:''}</div>
-      ${recent.length?recent.map(e=>quoteCard(e,true)).join(''):emptyState('ti-file-plus',t('startFirst'),t('startFirstSub'),`<button class="btn btn-gold mt12" onclick="newQuote()"><i class="ti ti-plus"></i>${esc(t('newQuotation'))}</button>`)}`
+    body:`<div class="hero-card walnut">
+        <div class="hero-lbl"><span class="hero-dot"></span><span>${esc(t('toCollect'))}</span></div>
+        <div class="hero-val">₹${fmt(toCollect)}</div>
+        <div class="hero-bar"><div class="fill-gold" style="width:${colPct}%"></div></div>
+        <div class="hero-sub">${esc(tf('collectedThisMonth',{p:colPct}))}</div>
+        <div class="hero-foot">
+          <span class="hv"><i class="ti ti-file-text"></i>${esc(t('quotedLbl'))} <b>₹${fmt(quoted)}</b></span>
+          <span class="hv"><span class="hero-dot" style="background:var(--gold2);box-shadow:none"></span>${esc(t('receivedLbl'))} <b>₹${fmt(received)}</b></span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-top"><span class="lbl-sm">${esc(t('thisMonth'))}</span></div><div class="v">${esc(countLabel(count,'oneQuoteShort','nQuotesShort'))}</div></div>
+        <div class="stat"><div class="stat-top"><span class="lbl-sm">${esc(t('pendingSites'))}</span>${pendingSites?'<span class="dot-amber"></span>':''}</div><div class="v">${esc(countLabel(pendingSites,'oneSite','nSites'))}</div></div>
+      </div>
+      <div class="quick-row">
+        <button class="quick-btn" onclick="newQuote()"><i class="ti ti-pencil"></i>${esc(t('qaNewQuote'))}</button>
+        <button class="quick-btn" onclick="openQuickPaymentPicker()"><i class="ti ti-credit-card"></i>${esc(t('qaRecordPay'))}</button>
+        <button class="quick-btn" onclick="go('reports')"><i class="ti ti-chart-bar"></i>${esc(t('qaReports'))}</button>
+      </div>
+      <div class="sec-h"><span>${esc(t('recentQuotes'))}</span>${quotes.length?`<button onclick="go('quotes')">${esc(t('seeAll'))}</button>`:''}</div>
+      ${recent.length?recent.map(e=>quoteCard(e,true,{chev:true})).join(''):emptyState('ti-file-plus',t('startFirst'),t('startFirstSub'),`<button class="btn btn-gold mt12" onclick="newQuote()"><i class="ti ti-plus"></i>${esc(t('newQuotation'))}</button>`)}`
   };
 }
 function toTitle(s){return String(s).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}
@@ -575,9 +821,9 @@ function toTitle(s){return String(s).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUp
 // ── QUOTES ──
 function pageQuotes(){
   const counts={all:quotes.length,due:0,paid:0,draft:0};quotes.forEach(e=>counts[statusOf(e)]++);
-  const chip=(k,l)=>`<button class="chip ${quoteFilter===k?'on':''}" onclick="quoteFilter='${k}';render()">${esc(t(l))} ${counts[k]}</button>`;
+  const chip=(k,l)=>`<button class="chip ${quoteFilter===k?'on':''}" onclick="quoteFilter='${k}';render()">${esc(t(l))} <span class="cnt">${counts[k]}</span></button>`;
   return {
-    top:topMenu(t('quotations')),
+    top:topMenu(t('quotations'),`<button class="icon-btn gold-ring" onclick="newQuote()" aria-label="${esc(t('newQuotation'))}"><i class="ti ti-plus"></i></button>`),
     body:`<div class="search"><i class="ti ti-search"></i><input id="q-search" type="search" value="${esc(quoteSearch)}" placeholder="${esc(t('searchQuotes'))}" oninput="quoteSearch=this.value;renderQuoteList()"></div>
       <div class="chips">${chip('all','all')}${chip('due','due')}${chip('paid','paid')}${chip('draft','draft')}</div><div id="qlist"></div>`,
     after:renderQuoteList
@@ -590,43 +836,52 @@ function renderQuoteList(){
     .sort((a,b)=>+b.id-+a.id);
   if(!list.length){el.innerHTML=quotes.length?emptyState('ti-search',t('noMatch')):emptyState('ti-file-plus',t('startFirst'),t('startFirstSub'));return}
   let html='',lastM='';
-  list.forEach(e=>{const d=entryCreated(e),m=monthKey(d);if(m!==lastM){lastM=m;html+=`<div class="m" style="margin:10px 4px 6px">${esc(fmtDate(d,{month:'long',year:'numeric'}))}</div>`}html+=quoteCard(e,false)});
+  list.forEach(e=>{const d=entryCreated(e),m=monthKey(d);if(m!==lastM){lastM=m;html+=`<div class="month-hdr">${esc(fmtDate(d,{month:'long',year:'numeric'}))}</div>`}html+=quoteCard(e,true,{showDate:true,bar:true,solid:true})});
   el.innerHTML=html;
 }
 
 // ── CUSTOMERS ──
 function pageCustomers(){
   return {
-    top:topMenu(t('customers'),`<button class="icon-btn" onclick="newQuote()" aria-label="${esc(t('newQuotation'))}"><i class="ti ti-user-plus"></i></button>`),
-    body:`<div class="search"><i class="ti ti-search"></i><input type="search" value="${esc(custSearch)}" placeholder="${esc(t('searchCustomers'))}" oninput="custSearch=this.value;renderCustomerList()"></div><div id="clist"></div>`,
+    top:topMenu(t('customers'),`<button class="icon-btn gold-ring" onclick="newQuote()" aria-label="${esc(t('newQuotation'))}"><i class="ti ti-plus"></i></button>`,t('brandTag')),
+    body:`<div class="search"><i class="ti ti-search"></i><input type="search" value="${esc(custSearch)}" placeholder="${esc(t('searchCustomers'))}" oninput="custSearch=this.value;renderCustomerList()"></div><div id="cstats"></div><div id="clist"></div>`,
     after:renderCustomerList
   };
 }
 function renderCustomerList(){
-  const el=document.getElementById('clist');if(!el)return;
+  const el=document.getElementById('clist'),stEl=document.getElementById('cstats');if(!el)return;
   const s=custSearch.trim().toLowerCase(),all=getCustomers();
+  const totalDue=all.reduce((sum,c)=>sum+c.due,0);
+  if(stEl)stEl.innerHTML=all.length?`<div class="summary-strip">${esc(all.length===1?tf('custStatsOne',{d:fmt(totalDue)}):tf('custStats',{n:all.length,d:fmt(totalDue)}))}</div>`:'';
   const list=all.filter(c=>!s||[c.name,c.place,c.phone].join(' ').toLowerCase().includes(s));
   if(!list.length){el.innerHTML=all.length?emptyState('ti-search',t('noMatch')):emptyState('ti-users',t('customers'),t('noCustomers'));return}
-  el.innerHTML=list.map(c=>`<button class="card row" style="justify-content:flex-start;gap:12px" data-k="${esc(c.key)}" onclick="go('customer/'+encodeURIComponent(this.dataset.k))">
-    <div class="av">${esc(initials(c.name))}</div>
-    <div style="flex:1;min-width:0"><div class="b ell">${esc(c.name)}</div><div class="m ell">${esc([c.place,c.phone||countLabel(c.quotes.length,'oneQuote','nQuotes')].filter(Boolean).join(' · '))}</div></div>
-    ${c.due>0.5?`<span class="pill due">${fmtShort(c.due)}</span>`:c.business>0?`<span class="pill paid">${esc(t('paid'))}</span>`:'<i class="ti ti-chevron-right" style="color:var(--muted)"></i>'}</button>`).join('');
+  el.innerHTML=list.map((c,i)=>`<button class="card row" style="justify-content:flex-start;gap:12px" data-k="${esc(c.key)}" onclick="go('customer/'+encodeURIComponent(this.dataset.k))">
+    <div class="av tone-${i%5}">${esc(initials(c.name))}</div>
+    <div style="flex:1;min-width:0"><div class="q-title ell">${esc(c.name)}</div><div class="q-meta ell">${esc([c.place,c.phone,countLabel(c.quotes.length,'oneQuote','nQuotes')].filter(Boolean).join(' · '))}</div></div>
+    ${c.due>0.5?`<span class="pill due-solid">${fmtShort(c.due)} ${esc(t('dueSuffix'))}</span>`:c.business>0?`<span class="pill paid-solid">${esc(t('paid'))}</span>`:'<i class="ti ti-chevron-right q-chev"></i>'}</button>`).join('');
 }
 function pageCustomer(key){
   const c=getCustomers().find(x=>x.key===key);
   if(!c)return {top:topBack(t('customers')),body:emptyState('ti-user-off',t('noMatch'))};
   const phone=String(c.phone||'').trim(),wa=waNumber(phone);
-  const action=(href,ic,l,color,onclick)=>`<${href?`a href="${esc(href)}"`:`button onclick="${onclick}"`} class="card" style="margin:0;text-align:center;color:${color}"><i class="ti ${ic}" style="font-size:22px"></i><div style="font-size:12.5px;margin-top:2px">${esc(t(l))}</div></${href?'a':'button'}>`;
+  const action=(href,ic,l,color,onclick)=>`<${href?`a href="${esc(href)}"`:`button onclick="${onclick}"`} class="cust-act" style="color:${color}"><i class="ti ${ic}"></i><span>${esc(t(l))}</span></${href?'a':'button'}>`;
   return {
-    top:topBack(c.name),
-    body:`<div style="text-align:center;padding:8px 0 14px"><div class="av" style="width:64px;height:64px;font-size:20px;margin:0 auto 8px">${esc(initials(c.name))}</div><div class="b" style="font-size:17px">${esc(c.name)}</div><div class="m">${esc([c.place,phone].filter(Boolean).join(' · '))}</div></div>
-      <div style="display:grid;grid-template-columns:repeat(${phone?3:1},1fr);gap:8px;margin-bottom:10px">
-        ${phone?action('tel:'+phone.replace(/[^\d+]/g,''),'ti-phone','call','var(--blue)'):''}
-        ${phone&&wa?action('https://wa.me/'+wa,'ti-brand-whatsapp','whatsapp','#1a7f45'):''}
-        ${action('','ti-file-plus','newQuote','var(--due)',`newQuoteForCustomer(${JSON.stringify(c.key).replace(/"/g,'&quot;')})`)}
+    top:topBack(c.name,'','history.back()','ti-arrow-left',t('customers')),
+    body:`<div class="hero-card walnut" style="text-align:center">
+        <div class="av tone-3" style="width:62px;height:62px;font-size:21px;margin:0 auto 10px;border:2px solid rgba(255,235,205,.35)">${esc(initials(c.name))}</div>
+        <div style="font-family:var(--serif);font-size:21px;font-weight:700;color:var(--gold-light)">${esc(c.name)}</div>
+        <div class="hero-sub" style="margin-top:3px">${esc([c.place,phone].filter(Boolean).join(' · ')||'—')}</div>
+        <div class="hero-foot" style="justify-content:space-around">
+          <span class="hv" style="flex-direction:column;gap:2px"><span style="font-size:11px">${esc(t('totalBusiness'))}</span><b style="font-size:16px">₹${fmt(c.business)}</b></span>
+          <span class="hv" style="flex-direction:column;gap:2px"><span style="font-size:11px">${esc(t('balanceDue'))}</span><b style="font-size:16px;color:var(--gold2)">₹${fmt(c.due)}</b></span>
+        </div>
       </div>
-      <div class="card"><div class="row"><span class="m">${esc(t('totalBusiness'))}</span><span class="b">₹${fmt(c.business)}</span></div><div class="row mt4"><span class="m">${esc(t('balanceDue'))}</span><span class="b" style="color:var(--due)">₹${fmt(c.due)}</span></div></div>
-      <div class="sec-h"><span>${esc(t('quotations'))}</span></div>${c.quotes.map(e=>quoteCard(e,true)).join('')}`
+      <div style="display:grid;grid-template-columns:repeat(${phone?3:1},1fr);gap:8px;margin-bottom:6px">
+        ${phone?action('tel:'+phone.replace(/[^\d+]/g,''),'ti-phone','call','var(--walnut)'):''}
+        ${phone&&wa?action('https://wa.me/'+wa,'ti-brand-whatsapp','whatsapp','var(--paid)'):''}
+        ${action('','ti-file-plus','newQuote','var(--gold)',`newQuoteForCustomer(${JSON.stringify(c.key).replace(/"/g,'&quot;')})`)}
+      </div>
+      <div class="sec-h"><span>${esc(t('quotations'))}</span></div>${c.quotes.map(e=>quoteCard(e,true,{bar:true,chev:true})).join('')}`
   };
 }
 function newQuoteForCustomer(key){const c=getCustomers().find(x=>x.key===key);newQuote(c?{name:c.name,place:c.place,phone:c.phone}:null)}
@@ -638,23 +893,42 @@ function pagePayments(){
   const toCollect=pending.reduce((s,e)=>s+entryBalance(e),0);
   const business=real.reduce((s,e)=>s+(+e.total||0),0),got=real.reduce((s,e)=>s+entryPaid(e),0);
   const pct=business>0?Math.min(100,Math.round(got/business*100)):0;
+  const goldPart=Math.min(pct,38),sagePart=Math.max(0,pct-goldPart);
   let list='';
   if(payTab==='pending'){
     list=pending.length?pending.map(e=>{
       const pays=entryPayments(e),lastPay=pays.length?new Date(pays[pays.length-1].date):entryCreated(e);
       const days=daysSince(isNaN(lastPay)?entryCreated(e):lastPay);
-      return `<button class="card" data-id="${esc(e.id)}" onclick="openQuote(this.dataset.id)"><div class="row"><span class="b ell">${esc(e.name)}</span><span class="b" style="color:var(--due)">₹${fmt(entryBalance(e))}</span></div>
-        <div class="row mt4"><span class="m ell">${esc(e.quotNo||'')} · ${esc(tf('daysPending',{n:days}))}</span>${days>15?`<span class="pill late">${esc(t('late'))}</span>`:''}</div></button>`}).join(''):emptyState('ti-circle-check',t('noPending'));
+      return `<div class="card q-card" data-id="${esc(e.id)}" onclick="openQuote(this.dataset.id)" style="cursor:pointer">
+        <div class="q-row-chev">
+          <div class="q-left">
+            <div class="q-top">
+              <div class="q-left"><div class="q-title ell">${esc(e.name)}</div><div class="q-meta ell">${esc(e.quotNo||'')} · ${esc(tf('daysPending',{n:days}))}</div></div>
+              <div class="q-right"><div class="q-amt" style="color:var(--due)">₹${fmt(entryBalance(e))}</div>
+              ${days>15?`<span class="pill late">${esc(t('late'))}</span>`:`<button class="link" data-id="${esc(e.id)}" onclick="event.stopPropagation();openPayForQuote(this.dataset.id)"><i class="ti ti-receipt"></i>${esc(t('qaRecordPay'))}</button>`}</div>
+            </div>
+          </div>
+          <i class="ti ti-chevron-right q-chev"></i>
+        </div></div>`}).join(''):emptyState('ti-circle-check',t('noPending'));
   }else{
     const pays=allPayments().filter(p=>!isNaN(new Date(p.date))).sort((a,b)=>new Date(b.date)-new Date(a.date));
-    list=pays.length?pays.map(p=>`<button class="card" data-id="${esc(p.e.id)}" onclick="openQuote(this.dataset.id)"><div class="row"><span class="b ell">${esc(p.e.name)}</span><span class="b" style="color:var(--paid)">+₹${fmt(p.amount)}</span></div>
-      <div class="m mt4 ell">${esc(p.e.quotNo||'')} · ${esc(fmtDate(new Date(p.date),{day:'numeric',month:'short',year:'numeric'}))}${p.mode?' · '+esc(t('mode_'+p.mode)):''}${p.note?' · '+esc(p.note):''}</div></button>`).join(''):emptyState('ti-cash-off',t('noReceived'));
+    list=pays.length?pays.map(p=>`<button class="card q-card" data-id="${esc(p.e.id)}" onclick="openQuote(this.dataset.id)">
+      <div class="q-top"><div class="q-left"><div class="q-title ell">${esc(p.e.name)}</div>
+      <div class="q-meta ell">${esc(p.e.quotNo||'')} · ${esc(fmtDate(new Date(p.date),{day:'numeric',month:'short',year:'numeric'}))}${p.mode?' · '+esc(t('mode_'+p.mode)):''}${p.note?' · '+esc(p.note):''}</div></div>
+      <div class="q-right"><div class="q-amt" style="color:var(--paid)">+₹${fmt(p.amount)}</div><span class="pill paid">${esc(t('received'))}</span></div></div></button>`).join(''):emptyState('ti-cash-off',t('noReceived'));
   }
   return {
-    top:topMenu(t('payments')),
-    body:`<div class="card"><div class="m">${esc(tf('toCollectFrom',{n:pending.length}))}</div><div class="b" style="font-size:22px;color:var(--due);margin:2px 0 8px">₹${fmt(toCollect)}</div>
-      <div class="progress"><div style="width:${pct}%"></div></div><div class="m mt4">${esc(tf('collectedPct',{p:pct}))}</div></div>
-      <div class="chips mt8"><button class="chip ${payTab==='pending'?'on':''}" onclick="payTab='pending';render()">${esc(t('pending'))}</button><button class="chip ${payTab==='received'?'on':''}" onclick="payTab='received';render()">${esc(t('received'))}</button></div>${list}`
+    top:topMenu(t('payments'),`<button class="icon-btn" onclick="openQuickPaymentPicker()" aria-label="${esc(t('recordPayment'))}"><i class="ti ti-receipt"></i></button>`,t('brandTag')),
+    body:`<div class="hero-card walnut">
+        <div class="hero-lbl">${esc(pending.length===1?t('balanceToCollectOne'):tf('balanceToCollect',{n:pending.length}))}</div>
+        <div class="hero-val gold">₹${fmt(toCollect)}</div>
+        <div class="hero-bar">${goldPart?`<div class="fill-gold" style="width:${goldPart}%;border-radius:${sagePart?'999px 0 0 999px':'999px'}"></div>`:''}${sagePart?`<div class="fill-sage" style="width:${sagePart}%"></div>`:''}</div>
+        <div class="hero-sub" style="display:flex;align-items:center;gap:6px;margin-top:9px"><i class="ti ti-wallet" style="color:var(--gold2);font-size:15px"></i>${esc(tf('collectedOf',{got:fmt(got),tot:fmt(business)}))}</div>
+      </div>
+      <div class="seg-pill">
+        <button class="${payTab==='pending'?'on':''}" onclick="payTab='pending';render()">${esc(t('pending'))} <span class="badge-num">${pending.length}</span></button>
+        <button class="${payTab==='received'?'on':''}" onclick="payTab='received';render()">${esc(t('received'))}</button>
+      </div>${list}`
   };
 }
 
@@ -665,19 +939,32 @@ function pageReports(){
   real.forEach(e=>{const m=months.find(x=>x.k===monthKey(entryCreated(e)));if(m)m.quoted+=+e.total||0});
   allPayments().forEach(p=>{const d=new Date(p.date);if(isNaN(d))return;const m=months.find(x=>x.k===monthKey(d));if(m)m.received+=+p.amount||0});
   const max=Math.max(1,...months.flatMap(m=>[m.quoted,m.received]));
+  const totalReal=real.reduce((s,e)=>s+(+e.total||0),0),totalGot=real.reduce((s,e)=>s+entryPaid(e),0);
+  const colRate=totalReal>0?Math.min(100,Math.round(totalGot/totalReal*100)):0;
   const by={due:[0,0],paid:[0,0],draft:[0,0]};quotes.forEach(e=>{const s=statusOf(e);by[s][0]++;by[s][1]+=+e.total||0});
   const top=getCustomers().filter(c=>c.business>0).sort((a,b)=>b.business-a.business).slice(0,5);
-  const avg=real.length?real.reduce((s,e)=>s+(+e.total||0),0)/real.length:0;
+  const avg=real.length?totalReal/real.length:0;
+  const rangeLbl=months[0].label+' – '+months[5].label;
+  const tick=v=>v<=0?'₹0':fmtShort(v);
   return {
-    top:topMenu(t('reports')),
+    top:topMenu(t('reports'),'',t('brandTag')),
     body:!quotes.length?emptyState('ti-chart-bar',t('nothingYet')):`
-      <div class="card"><div class="b">${esc(t('last6'))}</div>
-        <div class="bars">${months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar q" style="height:${m.quoted/max*100}%" title="₹${fmt(m.quoted)}"></div><div class="bar r" style="height:${m.received/max*100}%" title="₹${fmt(m.received)}"></div></div><div class="m">${esc(m.label)}</div></div>`).join('')}</div>
-        <div class="legend"><span style="--c:var(--blue)">${esc(t('quotedLbl'))}</span><span style="--c:var(--ok)">${esc(t('receivedLbl'))}</span></div></div>
-      <div class="card"><div class="b" style="margin-bottom:4px">${esc(t('byStatus'))}</div>
-        ${['due','paid','draft'].map(s=>`<div class="srow"><span><span class="pill ${s}">${esc(t(s))}</span> <span class="m">× ${by[s][0]}</span></span><span class="b">₹${fmt(by[s][1])}</span></div>`).join('')}
-        <div class="srow"><span class="m">${esc(t('avgQuote'))}</span><span class="b">₹${fmt(avg)}</span></div></div>
-      ${top.length?`<div class="card"><div class="b" style="margin-bottom:4px">${esc(t('topCustomers'))}</div>${top.map((c,i)=>`<div class="srow"><span class="ell">${i+1}. ${esc(c.name)}</span><span class="b">₹${fmt(c.business)}</span></div>`).join('')}</div>`:''}`
+      <div class="card">
+        <div class="row"><span class="b" style="font-size:15px;color:var(--walnut)">${esc(t('last6'))}</span><span class="m">${esc(rangeLbl)}</span></div>
+        <div class="chart-area">
+          <div class="chart-grid"><span class="chart-gl">${tick(max)}</span><span class="chart-gl">${tick(max*0.5)}</span><span class="chart-gl">₹0</span></div>
+          <div class="bars">${months.map(m=>`<div class="bar-col"><div class="bar-pair"><div class="bar q" style="height:${m.quoted>0?Math.max(3,m.quoted/max*100):0}%" title="₹${fmt(m.quoted)}"></div><div class="bar r" style="height:${m.received>0?Math.max(3,m.received/max*100):0}%" title="₹${fmt(m.received)}"></div></div></div>`).join('')}</div>
+        </div>
+        <div class="chart-labels">${months.map(m=>`<span>${esc(m.label)}</span>`).join('')}</div>
+        <div class="legend"><span style="--c:var(--walnut)">${esc(t('quotedLbl'))} (₹)</span><span style="--c:var(--paid)">${esc(t('receivedLbl'))} (₹)</span></div>
+      </div>
+      <div class="stats" style="margin-bottom:10px">
+        <div class="stat"><div class="lbl-sm">${esc(t('avgQuote'))}</div><div class="v">₹${fmt(avg)}</div></div>
+        <div class="stat"><div class="lbl-sm">${esc(t('collectionRate'))}</div><div class="v" style="color:var(--paid)">${colRate}%</div></div>
+      </div>
+      <div class="card"><div class="b" style="font-size:15px;color:var(--walnut);margin-bottom:6px">${esc(t('byStatus'))}</div>
+        ${['due','paid','draft'].map(s=>`<div class="srow"><span class="pill ${s}">${esc(t(s))} × ${by[s][0]}</span><span class="b num-tab">₹${fmt(by[s][1])}</span></div>`).join('')}</div>
+      ${top.length?`<div class="card"><div class="b" style="font-size:15px;color:var(--walnut);margin-bottom:6px">${esc(t('topCustomers'))}</div>${top.map((c,i)=>`<div class="srow"><span style="display:flex;align-items:center;gap:10px;min-width:0"><span class="rank-badge">${i+1}</span><span class="ell" style="font-weight:600">${esc(c.name)}</span></span><span class="b num-tab">₹${fmt(c.business)}</span></div>`).join('')}</div>`:''}`
   };
 }
 
@@ -686,10 +973,10 @@ function pageBackup(){
   const stale=backupStale(),st=autoBackupState||{},autoErr=localStorage.getItem('srw_auto_error'),autoLast=localStorage.getItem('srw_auto_last');
   if(!autoBackupState)loadAutoBackupState().then(()=>{if(route==='backup'&&!overlay)render()});
   const autoCard=`<div class="card">
-      <div class="row" style="justify-content:flex-start;gap:12px"><i class="ti ti-refresh" style="font-size:30px;color:${st.configured?'var(--ok)':'var(--muted)'}"></i><div style="min-width:0"><div class="b">${esc(t('autoTitle'))}</div><div class="m">${esc(st.configured?(autoLast?tf('autoLast',{t:new Date(autoLast).toLocaleString(locale(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}):t('autoNever')):t('autoOffState'))}</div></div></div>
+      <div class="row" style="justify-content:flex-start;gap:12px"><div class="ico-well ${st.configured?'sage':'warm'}"><i class="ti ti-refresh"></i></div><div style="min-width:0;flex:1"><div class="b" style="color:var(--walnut)">${esc(t('autoTitle'))}</div><div class="m">${esc(st.configured?(autoLast?tf('autoLast',{t:new Date(autoLast).toLocaleString(locale(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}):t('autoNever')):t('autoOffState'))}</div></div></div>
       <div class="m mt8" style="line-height:1.55">${esc(tf('autoSub',{f:AUTO_BACKUP_FILE}))}</div>
       ${st.unsupported?`<div class="m mt8">${esc(t('autoOnlyApp'))}</div>`
-        :st.configured?`<div class="mt8" style="background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;word-break:break-all"><i class="ti ti-folder" style="color:var(--blue)"></i> ${esc(st.folder||'')} / ${esc(AUTO_BACKUP_FILE)}</div>
+        :st.configured?`<div class="mt8" style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12.5px;word-break:break-all"><i class="ti ti-folder" style="color:var(--gold)"></i> ${esc(st.folder||'')} / ${esc(AUTO_BACKUP_FILE)}</div>
           ${autoErr?`<div class="err">${esc(autoErr)}</div>`:''}
           <div class="g2 mt12"><button class="btn btn-green" onclick="runAutoBackup(true)"><i class="ti ti-device-floppy"></i>${esc(t('autoNow'))}</button><button class="btn btn-line" onclick="chooseAutoFolder()"><i class="ti ti-folder"></i>${esc(t('autoChange'))}</button></div>
           <button class="link mt8" style="color:var(--red)" onclick="disableAutoBackup()">${esc(t('autoOff'))}</button>`
@@ -697,66 +984,78 @@ function pageBackup(){
       <div class="m mt8" style="font-size:12px;line-height:1.5">${esc(t('autoHint'))}</div>
     </div>`;
   return {
-    top:topMenu(t('backup')),
+    top:topMenu(t('backup'),'',t('appSafetySec')),
     body:autoCard+`<div class="card">
-        <div class="row" style="justify-content:flex-start;gap:12px"><i class="ti ti-device-floppy" style="font-size:32px;color:var(--blue)"></i><div><div class="b">${esc(t('offlineTitle'))}</div><div class="m">${esc(offlineLastText())}</div></div></div>
+        <div class="row" style="justify-content:flex-start;gap:12px"><div class="ico-well warm"><i class="ti ti-device-floppy"></i></div><div><div class="b" style="color:var(--walnut)">${esc(t('offlineTitle'))}</div><div class="m">${esc(offlineLastText())}</div></div></div>
         <div class="m mt8" style="line-height:1.55">${esc(t('offlineSub'))}</div>
         <div class="g2 mt12"><button class="btn btn-primary" onclick="exportBackupFile()"><i class="ti ti-file-export"></i>${esc(t('offlineSave'))}</button><button class="btn btn-line" onclick="pickBackupFile()"><i class="ti ti-file-import"></i>${esc(t('offlineRestore'))}</button></div>
         <input type="file" id="backup-file" style="display:none" onchange="importBackupFile(this)">
       </div>
-      ${stale?`<div class="card" style="background:var(--due-bg);border-color:#efd9a8;color:var(--due)"><i class="ti ti-alert-triangle"></i> ${esc(t('offlineRemind'))}</div>`:''}
-      <p class="m" style="margin-top:8px;line-height:1.6">${esc(t('offlineInfo'))}</p>`
+      ${stale?`<div class="card" style="background:var(--due-bg);border-color:#efd9a8;color:var(--due);font-weight:600"><i class="ti ti-alert-triangle"></i> ${esc(t('offlineRemind'))}</div>`:''}
+      <p class="m" style="margin:8px 4px 0;line-height:1.6">${esc(t('offlineInfo'))}</p>`
   };
 }
 
-// ── SETTINGS (tile grid; each tile opens a small sheet with its own Save) ──
+// ── SETTINGS (hero + grouped tiles + list rows) ──
 function pageSettings(){
-  getAppVersion().then(v=>{const el=document.getElementById('tile-version');if(el)el.textContent=v?(pendingUpdate?tf('updateVersion',{v:pendingUpdate.name}):'v'+v.versionName+' · '+t('latest')):t('updateOnlyApp')});
+  getAppVersion().then(v=>{const el=document.getElementById('tile-version');if(el)el.textContent=v?(pendingUpdate?tf('updateVersion',{v:pendingUpdate.name}):'v'+v.versionName+' · '+t('upToDate')):t('updateOnlyApp')});
   const contacts=(settings.contacts||[]).filter(c=>c.name||c.phone);
   const sched=paymentSchedule(defaultNotes());
   const stale=backupStale();
-  const tile=(onclick,icon,color,title,value,extra='')=>`<button class="tile" onclick="${onclick}" ${extra}><i class="ti ${icon}" style="color:${color}"></i><b>${esc(title)}</b><span class="tile-v">${value}</span></button>`;
+  const tile=(onclick,icon,well,title,value)=>`<button class="tile" onclick="${onclick}"><div class="ico-well ${well}"><i class="ti ${icon}"></i></div><div class="tile-txt"><b>${esc(title)}</b><span class="tile-v">${value}</span></div></button>`;
+  const listRow=(onclick,icon,well,title,sub='',right='',extraCls='')=>`<button class="slist-item ${extraCls}" onclick="${onclick}"><div class="ico-well ${well}"><i class="ti ${icon}"></i></div><div class="sl-mid">${esc(title)}${sub}</div>${right}<i class="ti ti-chevron-right q-chev"></i></button>`;
+  const bCls=stale?'warn':(lastBackupDate()?'ok':'');
+  const bSub=`<small class="${bCls}">${esc(backupStatusText())}</small>`;
+  const updSub=`<small class="${pendingUpdate?'warn':''}" id="tile-version">…</small>`;
   return {
     top:topMenu(t('settings')),
-    body:`<button class="card tile-hero" onclick="openSettingSheet('letterhead')">
-        <img src="assets/raya-emblem.png" alt=""><div style="min-width:0;flex:1"><div class="b ell" style="font-size:16px">${esc(settings.bizName||'')}</div><div class="m ell">${esc(settings.bizTag||t('bizSub'))}</div></div><i class="ti ti-pencil" style="color:var(--muted);font-size:18px"></i></button>
+    body:`<button class="biz-hero walnut" onclick="openSettingSheet('letterhead')">
+        <img src="assets/raya-emblem.png" alt="">
+        <div style="min-width:0;flex:1">
+          <div class="b-name">${esc(settings.bizName||'Raya Wood Works')}</div>
+          <div class="b-sub">${esc(settings.bizTag||t('bizSub'))}</div>
+          <span class="edit-pill"><i class="ti ti-pencil" style="font-size:12px"></i>${esc(t('editProfile'))}</span>
+        </div>
+      </button>
+      <div class="sec-lbl">${esc(t('bizPdfSec'))}</div>
       <div class="tiles">
-        ${tile("openSettingSheet('letterhead')",'ti-file-text','#854F0B',t('tLetterhead'),esc(t('tLetterheadSub')))}
-        ${tile("openSettingSheet('contacts')",'ti-phone','#0C447C',t('tContacts'),esc(contacts.length?contacts.map(c=>toTitle(c.name||c.phone)).join(', '):t('notSet')))}
-        ${tile("openSettingSheet('upi')",'ti-qrcode','#27500A',t('tUpi'),esc(settings.upiId||t('notSet')))}
-        ${tile("openSettingSheet('terms')",'ti-notes','#5F5E5A',t('tTerms'),esc(sched.length?sched.map(x=>fmtTs(x.pct)).join(' / '):t('tTermsCustom')))}
-        ${tile("openSettingSheet('tax')",'ti-receipt-tax','#993C1D',t('tTax'),esc((settings.gst?'GST '+settings.gstVal+'%':t('gst')+' '+t('off'))+(settings.disc?' · −'+settings.discVal+'%':'')))}
-        ${tile("openSettingSheet('number')",'ti-hash','#534AB7',t('tNumber'),esc(tf('nextIs',{q:nextQuoteNo()})))}
-        ${tile("openSettingSheet('language')",'ti-language','#0F6E56',t('language'),language==='ta'?'தமிழ்':'English')}
-        ${tile("go('backup')",'ti-device-floppy','#854F0B',t('backup'),esc(backupStatusText()),stale?'style="background:var(--due-bg);border-color:#efd9a8"':'')}
-        ${tile('checkForUpdate(true)','ti-download','#C9A227',t('appUpdates'),'<span id="tile-version">…</span>'+(pendingUpdate?' <span class="pill due">'+esc(t('updateBadge'))+'</span>':''))}
-        ${tile('clearAllQuotes()','ti-trash','var(--red)',t('clearAll'),esc(t('clearAllSub')))}
-      </div>`
+        ${tile("openSettingSheet('letterhead')",'ti-file-text','warm',t('tLetterhead'),esc(t('tLetterheadSub')))}
+        ${tile("openSettingSheet('contacts')",'ti-phone','',t('tContacts'),esc(contacts.length?contacts.map(c=>toTitle(c.name||c.phone)).join(', '):t('notSet')))}
+        ${tile("openSettingSheet('upi')",'ti-qrcode',settings.upiId?'sage':'',t('tUpi'),settings.upiId?esc(t('upiActive')):esc(t('notSet')))}
+        ${tile("openSettingSheet('terms')",'ti-notes','',t('tTerms'),esc(sched.length?sched.map(x=>fmtTs(x.pct)).join(' / '):t('tTermsCustom')))}
+        ${tile("openSettingSheet('tax')",'ti-receipt-tax','warm',t('tTax'),esc((settings.gst?'GST '+settings.gstVal+'%':t('gst')+' '+t('off'))+(settings.disc?' · −'+settings.discVal+'%':'')))}
+        ${tile("openSettingSheet('number')",'ti-hash','',t('tNumber'),esc(tf('nextIs',{q:nextQuoteNo()})))}
+      </div>
+      <div class="sec-lbl">${esc(t('appSafetySec'))}</div>
+      ${listRow("openSettingSheet('language')",'ti-language','',t('language'),'',`<span class="status-pill-inline">${esc(language==='ta'?'தமிழ்':'English')}</span>`)}
+      ${listRow("go('backup')",'ti-cloud-upload',stale?'warm':'sage',t('autoBackupShort'),bSub)}
+      ${listRow('checkForUpdate(true)','ti-download','warm',t('appUpdates'),updSub,pendingUpdate?`<span class="pill due">${esc(t('updateBadge'))}</span>`:'')}
+      ${listRow('clearAllQuotes()','ti-trash','danger',t('clearAllShort'),'','','danger')}`
   };
 }
 let contactDraft=[];
-function sheetHead(icon,color,title,sub){return `<h3><i class="ti ${icon}" style="color:${color}"></i> ${esc(title)}</h3>${sub?`<div class="m" style="margin:-6px 0 12px">${esc(sub)}</div>`:''}`}
-function sheetSave(kind){return `<div class="err" id="st-err"></div><button class="btn btn-primary" onclick="saveSettingSheet('${kind}')"><i class="ti ti-device-floppy"></i>${esc(t('save'))}</button>`}
+function sheetHead(icon,color,title,sub){return `<div class="row" style="margin-bottom:10px"><h3 style="margin:0;display:flex;align-items:center;gap:8px"><i class="ti ${icon}" style="color:${color}"></i><span>${esc(title)}</span></h3><button class="icon-btn round" style="color:var(--sub)" onclick="closeOverlay()" aria-label="${esc(t('close'))}"><i class="ti ti-x"></i></button></div>${sub?`<div class="m" style="margin:-2px 0 12px">${esc(sub)}</div>`:''}`}
+function sheetSave(kind){return `<div class="err" id="st-err"></div><button class="btn btn-gold" onclick="saveSettingSheet('${kind}')"><i class="ti ti-device-floppy"></i>${esc(t('save'))}</button>`}
 function settingSheetHtml(kind){
-  if(kind==='letterhead')return sheetHead('ti-file-text','#854F0B',t('tLetterhead'),t('pdfDetailsSub'))+
+  if(kind==='letterhead')return sheetHead('ti-file-text','#A65E11',t('tLetterhead'),t('pdfDetailsSub'))+
     `<div class="field"><label>${esc(t('bizName'))}</label><input class="inp" id="st-name" value="${esc(settings.bizName||'')}"></div>
      <div class="field"><label>${esc(t('bizTag'))}</label><input class="inp" id="st-tag" value="${esc(settings.bizTag||'')}"></div>`+sheetSave(kind);
-  if(kind==='contacts')return sheetHead('ti-phone','#0C447C',t('tContacts'),t('contactsSub'))+
+  if(kind==='contacts')return sheetHead('ti-phone','#2C1810',t('tContacts'),t('contactsSub'))+
     contactDraft.map((c,i)=>`<div class="st-contact" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px;margin-bottom:8px;align-items:center">
       <input class="inp st-cn" value="${esc(c.name||'')}" placeholder="${esc(t('contactName'))}">
       <input class="inp st-cp" type="tel" inputmode="tel" value="${esc(c.phone||'')}" placeholder="98765 43210">
       <button class="icon-btn" style="width:36px;height:36px;font-size:18px;color:var(--red)" onclick="editContactRows(-1,${i})" aria-label="${esc(t('deleteItem'))}"><i class="ti ti-x"></i></button></div>`).join('')+
     (contactDraft.length<3?`<button class="link" style="margin:2px 0 6px" onclick="editContactRows(1)">+ ${esc(t('addContact'))}</button>`:'')+sheetSave(kind);
-  if(kind==='upi')return sheetHead('ti-qrcode','#27500A',t('tUpi'),t('upiIdHint'))+
+  if(kind==='upi')return sheetHead('ti-qrcode','#256445',t('tUpi'),t('upiIdHint'))+
     `<div class="field"><label>${esc(t('upiId'))}</label><input class="inp" id="st-upi" value="${esc(settings.upiId||'')}" placeholder="name@okaxis" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email"></div>
      <div class="field"><label>${esc(t('upiName'))}</label><input class="inp" id="st-upiname" value="${esc(settings.upiName||'')}" placeholder="${esc(settings.bizName||'')}"></div>`+sheetSave(kind);
-  if(kind==='terms')return sheetHead('ti-notes','#5F5E5A',t('tTerms'),t('defaultNotesHint'))+
+  if(kind==='terms')return sheetHead('ti-notes','#6F6155',t('tTerms'),t('defaultNotesHint'))+
     `<div class="field"><textarea class="inp" id="st-notes" style="min-height:130px" placeholder="${esc(builtInNotes())}">${esc(settings.defaultNotes||'')}</textarea></div>`+sheetSave(kind);
-  if(kind==='tax')return sheetHead('ti-receipt-tax','#993C1D',t('tTax'),t('taxSub'))+
+  if(kind==='tax')return sheetHead('ti-receipt-tax','#A65E11',t('tTax'),t('taxSub'))+
     `<div class="srow"><span>${esc(t('gstPct'))}</span><span class="row"><input class="inp pct" id="st-gst" type="number" inputmode="decimal" value="${esc(settings.gstVal)}"><button class="toggle ${settings.gst?'on':''}" id="st-gst-on" onclick="this.classList.toggle('on')" aria-label="GST"></button></span></div>
      <div class="srow" style="margin-bottom:8px"><span>${esc(t('discountPct'))}</span><span class="row"><input class="inp pct" id="st-disc" type="number" inputmode="decimal" value="${esc(settings.discVal)}"><button class="toggle ${settings.disc?'on':''}" id="st-disc-on" onclick="this.classList.toggle('on')" aria-label="Discount"></button></span></div>`+sheetSave(kind);
-  if(kind==='number')return sheetHead('ti-hash','#534AB7',t('tNumber'),t('numberSub'))+
-    `<div class="field"><label>${esc(t('nextNumber'))}</label><div class="row" style="justify-content:flex-start"><span class="b" style="font-size:18px">Q</span><input class="inp" id="st-num" type="number" inputmode="numeric" min="1" value="${esc(settings.quotNum)}" style="width:130px;font-size:18px"></div></div>`+sheetSave(kind);
+  if(kind==='number')return sheetHead('ti-hash','#2C1810',t('tNumber'),t('numberSub'))+
+    `<div class="field"><label>${esc(t('nextNumber'))}</label><div class="row" style="justify-content:flex-start"><span class="b" style="font-size:18px;color:var(--walnut)">Q</span><input class="inp num-tab" id="st-num" type="number" inputmode="numeric" min="1" value="${esc(settings.quotNum)}" style="width:130px;font-size:18px"></div></div>`+sheetSave(kind);
   if(kind==='language')return sheetHead('ti-language','#0F6E56',t('language'),t('languageSub'))+
     `<div class="g2"><button class="btn ${language==='ta'?'btn-primary':'btn-line'}" onclick="setLanguage('ta');closeOverlay()">தமிழ்</button><button class="btn ${language==='en'?'btn-primary':'btn-line'}" onclick="setLanguage('en');closeOverlay()">English</button></div>`;
   return '';
@@ -809,7 +1108,10 @@ function nextStep(n){if(canReach(n))go('edit/'+n)}
 function jumpStep(n){if(n>1&&!canReach(n))return;if(+routeArg===n)return;history.replaceState(null,'','#/edit/'+n);render();window.scrollTo(0,0)}
 function stepperHtml(n){
   const labels=[t('stepCustomer'),t('stepItems'),t('stepReview')];
-  return labels.map((l,i)=>{const k=i+1;return (i?`<span class="ln ${k<=n?'ok':''}"></span>`:'')+`<button class="${k===n?'on':''}" onclick="jumpStep(${k})">${k<n?'✓':k} ${esc(l)}</button>`}).join('');
+  return labels.map((l,i)=>{
+    const k=i+1,cls=k<n?'done':(k===n?'on':'');
+    return (i?`<span class="ln ${k<=n?'ok':''}"></span>`:'')+`<button class="${cls}" onclick="jumpStep(${k})"><span class="st-dot">${k<n?'✓':k}</span><span>${esc(l)}</span></button>`;
+  }).join('');
 }
 function pageEditor(arg){
   const step=Math.min(3,Math.max(1,parseInt(arg)||1));
@@ -817,20 +1119,20 @@ function pageEditor(arg){
   const saveBtn=`<button class="icon-btn" onclick="saveQuote(q.id?q.draft:true)" aria-label="${esc(t('save'))}"><i class="ti ti-device-floppy"></i></button>`;
   const title=q.name.trim()?no+' · '+q.name.trim():(q.id?no:t('newQuotation')+' · '+no);
   const top=step===1
-    ?topBack(title,statusTag?`<span class="tag">${esc(statusTag)}</span>`:'','exitEditor()',editorDepth<=1?'ti-x':'ti-arrow-left')
-    :topBack(title,saveBtn,editorDepth<=1?'exitEditor()':'history.back()');
+    ?topBack(title,statusTag?`<span class="tag">${esc(statusTag)}</span>`:'','exitEditor()',editorDepth<=1?'ti-x':'ti-arrow-left',t('brandTag'))
+    :topBack(title,saveBtn,editorDepth<=1?'exitEditor()':'history.back()','ti-arrow-left',t('brandTag'));
   const {total}=qTotals();
-  if(step===1)return {top,stepper:stepperHtml(1),body:editorStep1(),foot:`<button class="btn btn-primary" onclick="nextStep(2)">${esc(t('nextItems'))} <i class="ti ti-arrow-right"></i></button>`};
+  if(step===1)return {top,stepper:stepperHtml(1),body:editorStep1(),foot:`<button class="btn btn-gold" onclick="nextStep(2)">${esc(t('nextItems'))} <i class="ti ti-arrow-right"></i></button>`};
   if(step===2)return {top,stepper:stepperHtml(2),body:editorStep2(),
-    foot:`<div class="row"><div><div class="m">${esc(countLabel(q.items.length,'oneItem','nItems'))}</div><div class="b" style="font-size:19px;color:var(--blue)">₹${fmt(total)}</div></div><button class="btn btn-primary" style="width:auto;padding:12px 26px" onclick="nextStep(3)">${esc(t('next'))} <i class="ti ti-arrow-right"></i></button></div>`};
+    foot:`<div class="row"><div><div class="m">${esc(countLabel(q.items.length,'oneItem','nItems'))}</div><div class="b num-tab" style="font-size:20px;color:var(--walnut)">₹${fmt(total)}</div></div><button class="btn btn-gold" style="width:auto;padding:12px 24px" onclick="nextStep(3)">${esc(t('next'))} <i class="ti ti-arrow-right"></i></button></div>`};
   return {top,stepper:stepperHtml(3),body:editorStep3(),after:()=>{updateReviewTotals();renderThumb()},
-    foot:`<button class="btn btn-wa" onclick="saveAndSend()"><i class="ti ti-brand-whatsapp"></i>${esc(t('saveAndSend'))}</button>
+    foot:`<button class="btn btn-wa" onclick="saveAndSend()"><i class="ti ti-brand-whatsapp"></i>${esc(t('shareWA'))}</button>
       <div class="mini-actions"><button onclick="saveQuote(false)"><i class="ti ti-device-floppy"></i>${esc(t('save'))}</button><button onclick="generatePDF()"><i class="ti ti-file-type-pdf"></i>${esc(t('pdf'))}</button><button onclick="generateImage()"><i class="ti ti-photo"></i>${esc(t('image'))}</button><button onclick="doPrint()"><i class="ti ti-printer"></i>${esc(t('print'))}</button></div>
       <div class="status-line" id="status"></div>`};
 }
 function editorStep1(){
   const hasCustomers=quotes.some(e=>String(e.name||'').trim());
-  return `${hasCustomers?`<button class="btn btn-soft" style="margin-bottom:14px" onclick="openCustomerPicker()"><i class="ti ti-users"></i>${esc(t('pickCustomer'))}</button>`:''}
+  return `${hasCustomers?`<button class="btn btn-soft" style="margin-bottom:12px" onclick="openCustomerPicker()"><i class="ti ti-users"></i>${esc(t('pickCustomer'))}</button>`:''}
     <div class="card">
       <div class="field"><label>${esc(t('siteName'))}</label><input class="inp" id="f-name" value="${esc(q.name)}" placeholder="${esc(t('sitePlaceholder'))}" oninput="q.name=this.value;renderChrome()"></div>
       <div class="field"><label>${esc(t('place'))}</label><input class="inp" value="${esc(q.place)}" placeholder="${esc(t('placePlaceholder'))}" oninput="q.place=this.value"></div>
@@ -846,24 +1148,41 @@ function itemLine(it){
   return t('u_ls');
 }
 function editorStep2(){
-  if(!q.items.length)return emptyState('ti-ruler-measure',t('firstItem'),t('firstItemSub'),`<button class="btn btn-primary mt12" onclick="editItem(-1)"><i class="ti ti-plus"></i>${esc(t('addItem'))}</button>`);
-  return q.items.map((it,i)=>`<button class="card" onclick="editItem(${i})"><div class="row"><span class="b ell">${esc(it.type||t('item')+' '+(i+1))}</span><span class="b">₹${fmt(itemTotal(it))}</span></div><div class="m mt4">${esc(itemLine(it))}</div></button>`).join('')
+  if(!q.items.length)return emptyState('ti-ruler-measure',t('firstItem'),t('firstItemSub'),`<button class="btn btn-gold mt12" onclick="editItem(-1)"><i class="ti ti-plus"></i>${esc(t('addItem'))}</button>`);
+  return q.items.map((it,i)=>`<button class="card q-card" onclick="editItem(${i})">
+      <div class="q-row-chev"><div class="ico-well warm" style="width:40px;height:40px"><i class="ti ti-ruler-measure"></i></div>
+      <div class="q-left"><div class="q-title ell">${esc(it.type||t('item')+' '+(i+1))}</div><div class="q-meta ell">${esc(itemLine(it))}</div></div>
+      <div class="q-amt">₹${fmt(itemTotal(it))}</div></div></button>`).join('')
     +`<button class="dashed" onclick="editItem(-1)"><i class="ti ti-plus"></i> ${esc(t('addItem'))}</button>`;
 }
 function editorStep3(){
   const paid=sumPayments(q.payments);
-  return `<button class="card row" style="justify-content:flex-start;gap:12px" onclick="openPreview()"><div class="thumb" id="thumb"></div><div><div class="m">${esc(t('pdfPreview'))}</div><div class="b mt4">${esc(t('tapToView'))}</div></div></button>
-    <div class="card"><div class="row"><span class="b ell">${esc(q.name)}</span><button class="link" onclick="jumpStep(1)">${esc(t('edit'))}</button></div><div class="m mt4">${esc([q.place,q.phone].filter(Boolean).join(' · ')||'—')}</div>${q.validTill?`<div class="m">${esc(t('validTill'))}: ${esc(fmtDate(new Date(q.validTill+'T00:00'),{day:'numeric',month:'short',year:'numeric'}))}</div>`:''}</div>
+  const validText=q.validTill?fmtDate(new Date(q.validTill+'T00:00'),{day:'numeric',month:'short',year:'numeric'}):'';
+  return `<button class="card row" style="justify-content:flex-start;gap:14px;padding:13px 14px" onclick="openPreview()">
+      <div class="thumb" id="thumb"></div>
+      <div style="flex:1;min-width:0">
+        <div class="b" style="font-size:15px;color:var(--walnut)">${esc(t('walnutPdf'))}</div>
+        <div class="m mt4">${esc(settings.upiId?t('pdfQrSub'):t('pdfNoQrSub'))}</div>
+        <div class="link mt8">${esc(t('viewFullPage'))} <i class="ti ti-arrow-right"></i></div>
+      </div>
+    </button>
     <div class="card">
-      <div class="row" style="padding:4px 0"><span class="m">${esc(t('subtotal'))}</span><span id="rv-sub"></span></div>
-      <div class="row" style="padding:4px 0"><span class="row" style="gap:6px"><span class="m">${esc(t('discount'))}</span><input class="inp pct" type="number" inputmode="decimal" value="${esc(q.tax.discVal)}" oninput="q.tax.discVal=parseFloat(this.value)||0;updateReviewTotals()"><span class="m">%</span></span><span class="row"><span id="rv-disc" class="m"></span><button class="toggle ${q.tax.disc?'on':''}" onclick="q.tax.disc=!q.tax.disc;this.classList.toggle('on',q.tax.disc);updateReviewTotals()" aria-label="${esc(t('discount'))}"></button></span></div>
-      <div class="row" style="padding:4px 0"><span class="row" style="gap:6px"><span class="m">${esc(t('gst'))}</span><input class="inp pct" type="number" inputmode="decimal" value="${esc(q.tax.gstVal)}" oninput="q.tax.gstVal=parseFloat(this.value)||0;updateReviewTotals()"><span class="m">%</span></span><span class="row"><span id="rv-gst" class="m"></span><button class="toggle ${q.tax.gst?'on':''}" onclick="q.tax.gst=!q.tax.gst;this.classList.toggle('on',q.tax.gst);updateReviewTotals()" aria-label="${esc(t('gst'))}"></button></span></div>
-      <div class="row" style="border-top:1px dashed var(--line2);margin-top:6px;padding-top:8px"><span class="b">${esc(t('total'))}</span><span class="b" id="rv-total" style="font-size:19px;color:var(--blue)"></span></div>
+      <div class="row"><span style="font-size:10.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--sub)">${esc(t('customerSummary'))}</span><button class="link" onclick="jumpStep(1)">${esc(t('edit'))}</button></div>
+      <div class="b ell mt4" style="font-size:15px;color:var(--walnut)">${esc([q.name,q.place,q.phone].filter(Boolean).join(' · ')||'—')}</div>
+      ${validText?`<div class="m mt4" style="display:flex;align-items:center;gap:5px"><i class="ti ti-calendar" style="font-size:14px;color:var(--gold)"></i>${esc(t('validTill'))}: ${esc(validText)}</div>`:''}
     </div>
-    <div class="card"><div class="row"><span class="b">${esc(t('payments'))}</span><button class="link" onclick="openPaymentSheet()">+ ${esc(t('record'))}</button></div>
+    <div class="card">
+      <div class="b" style="font-size:15px;color:var(--walnut);margin-bottom:8px">${esc(t('priceBreakdown'))}</div>
+      <div class="row" style="padding:5px 0"><span class="m" style="color:var(--text);font-weight:500">${esc(t('subtotal'))}</span><span id="rv-sub" class="num-tab" style="font-weight:600"></span></div>
+      <div class="row" style="padding:5px 0"><span class="row" style="gap:6px"><span class="m" style="color:var(--text);font-weight:500">${esc(t('discount'))}</span><input class="inp pct" type="number" inputmode="decimal" value="${esc(q.tax.discVal)}" oninput="q.tax.discVal=parseFloat(this.value)||0;updateReviewTotals()"><span class="m">%</span><span id="rv-disc" class="m num-tab" style="font-weight:600;color:var(--due)"></span></span><button class="toggle ${q.tax.disc?'on':''}" onclick="q.tax.disc=!q.tax.disc;this.classList.toggle('on',q.tax.disc);updateReviewTotals()" aria-label="${esc(t('discount'))}"></button></div>
+      <div class="row" style="padding:5px 0"><span class="row" style="gap:6px"><span class="m" style="color:var(--text);font-weight:500">${esc(t('gst'))}</span><input class="inp pct" type="number" inputmode="decimal" value="${esc(q.tax.gstVal)}" oninput="q.tax.gstVal=parseFloat(this.value)||0;updateReviewTotals()"><span class="m">%</span><span id="rv-gst" class="m num-tab" style="font-weight:600;color:var(--paid)"></span></span><button class="toggle ${q.tax.gst?'on':''}" onclick="q.tax.gst=!q.tax.gst;this.classList.toggle('on',q.tax.gst);updateReviewTotals()" aria-label="${esc(t('gst'))}"></button></div>
+      <div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:11px"><span class="b" style="font-size:15.5px;color:var(--walnut)">${esc(t('grandTotal'))}</span><span class="b num-tab" id="rv-total" style="font-size:21px;color:var(--walnut)"></span></div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="b" style="font-size:15px;color:var(--walnut)">${esc(t('payments'))}</span><button class="link" onclick="openPaymentSheet()">+ ${esc(t('record'))}</button></div>
       <div class="progress mt8"><div id="rv-bar"></div></div>
-      <div class="row mt4"><span class="m" style="color:var(--paid)">${esc(tf('receivedAmt',{v:fmt(paid)}))}</span><span class="m" id="rv-due" style="color:var(--due)"></span></div>
-      ${q.payments.map((p,i)=>`<div class="srow" style="padding:8px 0"><span class="m">${esc(fmtDate(new Date(p.date),{day:'numeric',month:'short',year:'numeric'}))}${p.mode?' · '+esc(t('mode_'+p.mode)):''}${p.note?' · '+esc(p.note):''}</span><span class="row"><span class="b">₹${fmt(p.amount)}</span><button class="icon-btn" style="width:32px;height:32px;font-size:17px;color:var(--red)" onclick="removePayment(${i})" aria-label="${esc(t('deleteItem'))}"><i class="ti ti-x"></i></button></span></div>`).join('')}
+      <div class="row mt8"><span class="m num-tab" style="color:var(--paid);font-weight:700">${esc(tf('receivedAmt',{v:fmt(paid)}))}</span><span class="m num-tab" id="rv-due" style="color:var(--due);font-weight:700"></span></div>
+      ${q.payments.map((p,i)=>`<div class="srow" style="padding:8px 0"><span class="m">${esc(fmtDate(new Date(p.date),{day:'numeric',month:'short',year:'numeric'}))}${p.mode?' · '+esc(t('mode_'+p.mode)):''}${p.note?' · '+esc(p.note):''}</span><span class="row"><span class="b num-tab">₹${fmt(p.amount)}</span><button class="icon-btn" style="width:32px;height:32px;font-size:16px;color:var(--red)" onclick="removePayment(${i})" aria-label="${esc(t('deleteItem'))}"><i class="ti ti-x"></i></button></span></div>`).join('')}
     </div>
     <div class="card"><label class="lbl">${esc(t('notesTerms'))}</label><textarea class="inp" oninput="q.notes=this.value">${esc(q.notes)}</textarea></div>
     ${q.id?`<button class="btn btn-danger" style="margin-top:6px" onclick="deleteQuote()"><i class="ti ti-trash"></i>${esc(t('deleteQuote'))}</button>`:''}`;
@@ -888,7 +1207,7 @@ function openCustomerPicker(){pickSearch='';openSheet(`<h3>${esc(t('pickCustomer
 function renderPickList(){
   const el=document.getElementById('pick-list');if(!el)return;const s=pickSearch.trim().toLowerCase();
   const list=getCustomers().filter(c=>!s||[c.name,c.place,c.phone].join(' ').toLowerCase().includes(s));
-  el.innerHTML=list.length?list.map(c=>`<button class="card row" style="justify-content:flex-start;gap:12px" data-k="${esc(c.key)}" onclick="pickCustomer(this.dataset.k)"><div class="av">${esc(initials(c.name))}</div><div style="min-width:0"><div class="b ell">${esc(c.name)}</div><div class="m ell">${esc([c.place,c.phone].filter(Boolean).join(' · '))}</div></div></button>`).join(''):emptyState('ti-search',t('noMatch'));
+  el.innerHTML=list.length?list.map((c,i)=>`<button class="card row" style="justify-content:flex-start;gap:12px" data-k="${esc(c.key)}" onclick="pickCustomer(this.dataset.k)"><div class="av tone-${i%5}">${esc(initials(c.name))}</div><div style="min-width:0"><div class="q-title ell">${esc(c.name)}</div><div class="q-meta ell">${esc([c.place,c.phone].filter(Boolean).join(' · '))}</div></div></button>`).join(''):emptyState('ti-search',t('noMatch'));
 }
 function pickCustomer(key){const c=getCustomers().find(x=>x.key===key);if(c){q.name=c.name;q.place=c.place;q.phone=c.phone}closeOverlay();render()}
 
@@ -912,22 +1231,22 @@ function setUnit(u){itemDraft.unit=u;document.querySelector('#sheet .sheet-in').
 function itemSheetHtml(){
   const i=itemIndex,u=itemDraft.unit;
   const num=(key,int)=>`<div class="num"><button onclick="bump('${key}',-1)" aria-label="minus">−</button><input id="it-${key}" type="number" inputmode="${int?'numeric':'decimal'}" value="${+itemDraft[key]||''}" placeholder="${int?1:0}" oninput="itemDraft.${key}=${int?'Math.max(1,parseInt(this.value)||1)':'Math.max(0,parseFloat(this.value)||0)'};refreshItemSheet()"><button onclick="bump('${key}',1)" aria-label="plus">+</button></div>`;
-  const seg=key=>`<div class="seg mt8" id="seg-${key}">${[[0,'0'],[.25,'¼'],[.5,'½'],[.75,'¾']].map(([v,l])=>`<button data-v="${v}" class="${(+itemDraft[key]||0)===v?'on':''}" onclick="setFrac('${key}',${v})">${l}</button>`).join('')}</div>`;
+  const seg=key=>`<div class="frac-seg" id="seg-${key}">${[[0,'0'],[.25,'¼'],[.5,'½'],[.75,'¾']].map(([v,l])=>`<button data-v="${v}" class="${(+itemDraft[key]||0)===v?'on':''}" onclick="setFrac('${key}',${v})">${l}</button>`).join('')}</div>`;
   const rateLabel={sqft:'ratePerSqft',rft:'ratePerRft',nos:'ratePerNo',ls:'lumpAmount'}[u];
-  const price=`<div><label class="lbl">${esc(t(rateLabel))}</label><input class="inp" id="it-price" type="number" inputmode="decimal" value="${+itemDraft.price||''}" placeholder="0" oninput="itemDraft.price=Math.max(0,parseFloat(this.value)||0);refreshItemSheet()"><div id="it-hint" class="mt4"></div></div>`;
+  const price=`<div><label class="lbl">${esc(t(rateLabel))}</label><input class="inp num-tab" id="it-price" type="number" inputmode="decimal" value="${+itemDraft.price||''}" placeholder="0" oninput="itemDraft.price=Math.max(0,parseFloat(this.value)||0);refreshItemSheet()"><div id="it-hint" class="mt4"></div></div>`;
   const qty=`<div><label class="lbl">${esc(t('qty'))}</label>${num('qty',true)}</div>`;
   const size=u==='sqft'?`<div class="g2 mt12"><div><label class="lbl">${esc(t('widthFt'))}</label>${num('w')}${seg('wf')}</div><div><label class="lbl">${esc(t('heightFt'))}</label>${num('h')}${seg('hf')}</div></div>`
-    :u==='rft'?`<div class="mt12"><label class="lbl">${esc(t('lengthFt'))}</label><div class="g2"><div>${num('w')}</div><div>${seg('wf').replace('seg mt8','seg')}</div></div></div>`:'';
-  return `<h3>${esc(t(i>=0?'editItem':'addItem'))}</h3>
-    <label class="lbl">${esc(t('type'))}</label>
+    :u==='rft'?`<div class="mt12"><label class="lbl">${esc(t('lengthFt'))}</label><div class="g2"><div>${num('w')}</div><div>${seg('wf').replace('class="frac-seg"','class="frac-seg" style="margin-top:0;height:47px;align-items:stretch"')}</div></div></div>`:'';
+  return `<div class="row" style="margin-bottom:10px"><h3 style="margin:0">${esc(t(i>=0?'editItem':'addItem'))}</h3><button class="icon-btn round" style="color:var(--sub)" onclick="closeOverlay()" aria-label="${esc(t('close'))}"><i class="ti ti-x"></i></button></div>
     <div class="chips" id="type-chips">${suggestedTypes().map(v=>`<button class="chip" data-t="${esc(v)}" onclick="pickType(this.dataset.t)">${esc(v)}</button>`).join('')}</div>
+    <label class="lbl mt4">${esc(t('itemTypeLbl'))}</label>
     <input class="inp" id="it-type" value="${esc(itemDraft.type)}" placeholder="${esc(t('typePlaceholder'))}" oninput="itemDraft.type=this.value;refreshItemSheet()">
-    <label class="lbl mt12">${esc(t('unit'))}</label>
+    <label class="lbl mt12">${esc(t('unitLbl'))}</label>
     <div class="seg" id="unit-seg">${UNITS.map(x=>`<button class="${u===x?'on':''}" onclick="setUnit('${x}')">${esc(t('unit_'+x))}</button>`).join('')}</div>
     ${size}
     <div class="g2 mt12">${price}${u==='ls'?'':qty}</div>
-    <div class="calc"><span id="it-area"></span><b id="it-total" style="font-size:17px"></b></div>
-    <button class="btn btn-primary" onclick="commitItem()">${esc(t(i>=0?'saveItem':'addItem'))}</button>
+    <div class="calc"><span id="it-area"></span><b id="it-total"></b></div>
+    <button class="btn btn-gold" onclick="commitItem()">${esc(t(i>=0?'saveItem':'addItem'))}</button>
     ${i>=0?`<button class="btn btn-danger mt8" onclick="deleteItem()"><i class="ti ti-trash"></i>${esc(t('deleteItem'))}</button>`:''}`;
 }
 function bump(key,d){let v=(+itemDraft[key]||0)+d;v=key==='qty'?Math.max(1,v):Math.max(0,v);itemDraft[key]=v;document.getElementById('it-'+key).value=v;refreshItemSheet()}
@@ -937,8 +1256,8 @@ function usePrice(v){itemDraft.price=v;document.getElementById('it-price').value
 function refreshItemSheet(){
   const typ=String(itemDraft.type||'').trim().toLowerCase();
   document.querySelectorAll('#type-chips .chip').forEach(c=>c.classList.toggle('on',c.dataset.t.toLowerCase()===typ));
-  const u=itemDraft.unit;
-  document.getElementById('it-area').textContent=u==='sqft'?`${itemSizeText(itemDraft)} = ${itemMeasureText(itemDraft)}`:u==='rft'?itemMeasureText(itemDraft)+((+itemDraft.qty||1)>1?' × '+(+itemDraft.qty):''):u==='nos'?(+itemDraft.qty||1)+' '+t('u_nos'):t('u_ls');
+  const u=itemDraft.unit,pr=+itemDraft.price||0,qt=+itemDraft.qty||1;
+  document.getElementById('it-area').textContent=u==='sqft'?`${itemMeasureText(itemDraft)}${pr?' × ₹'+fmt(pr):''}${qt>1?' × '+qt:''}`:u==='rft'?`${itemMeasureText(itemDraft)}${pr?' × ₹'+fmt(pr):''}${qt>1?' × '+qt:''}`:u==='nos'?`${qt} ${t('u_nos')}${pr?' × ₹'+fmt(pr):''}`:t('u_ls');
   document.getElementById('it-total').textContent='₹'+fmt(itemTotal(itemDraft));
   const last=lastPriceFor(itemDraft.type,itemDraft.unit),hint=document.getElementById('it-hint');
   hint.innerHTML=last&&last!==+itemDraft.price?`<button class="link" onclick="usePrice(${last})">${esc(tf('lastUsed',{v:fmt(last)}))}</button>`:'';
@@ -958,13 +1277,13 @@ function openPaymentSheet(){
   if(bal<=0.5){toast(t('fullyPaid'));return}
   payDraft={mode:'cash'};
   const quick=[[.3,'30%'],[.5,'50%']].map(([p,l])=>{const v=Math.min(Math.round(total*p),Math.round(bal));return `<button class="chip" onclick="setPayAmount(${v})">${l} · ₹${fmt(v)}</button>`}).join('')+`<button class="chip" onclick="setPayAmount(${Math.round(bal)})">${esc(t('full'))} · ₹${fmt(bal)}</button>`;
-  openSheet(`<div class="row" style="margin-bottom:12px"><h3 style="margin:0">${esc(t('recordPayment'))}</h3><span class="m">${esc(tf('dueAmt',{v:fmt(bal)}))}</span></div>
-    <div class="field"><label>${esc(t('amount'))}</label><input class="inp" id="pay-amt" type="number" inputmode="decimal" placeholder="₹" style="font-size:20px;font-weight:600" oninput="document.getElementById('pay-err').textContent=''"></div>
-    <div class="chips">${quick}</div>
-    <div class="field"><label>${esc(t('mode'))}</label><div class="seg" id="pay-mode">${PAY_MODES.map(m=>`<button data-m="${m}" class="${m==='cash'?'on':''}" onclick="payDraft.mode='${m}';document.querySelectorAll('#pay-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='${m}'))">${esc(t('mode_'+m))}</button>`).join('')}</div></div>
+  openSheet(`<div class="row" style="margin-bottom:12px"><h3 style="margin:0">${esc(t('recordPayment'))}</h3><span class="pill due">${esc(tf('dueAmt',{v:fmt(bal)}))}</span></div>
+    <div class="field"><label>${esc(t('amount'))}</label><input class="inp num-tab" id="pay-amt" type="number" inputmode="decimal" placeholder="₹" style="font-size:22px;font-weight:800;color:var(--walnut)" oninput="document.getElementById('pay-err').textContent=''"></div>
+    <div class="chips wrap">${quick}</div>
+    <div class="field mt8"><label>${esc(t('mode'))}</label><div class="seg" id="pay-mode">${PAY_MODES.map(m=>`<button data-m="${m}" class="${m==='cash'?'on':''}" onclick="payDraft.mode='${m}';document.querySelectorAll('#pay-mode button').forEach(b=>b.classList.toggle('on',b.dataset.m==='${m}'))">${esc(t('mode_'+m))}</button>`).join('')}</div></div>
     <div class="g2"><div class="field"><label>${esc(t('date'))}</label><input class="inp" id="pay-date" type="date" value="${localISODate(new Date())}"></div><div class="field"><label>${esc(t('note'))}</label><input class="inp" id="pay-note" placeholder="${esc(t('notePlaceholder'))}"></div></div>
     <div class="err" id="pay-err"></div>
-    <button class="btn btn-green" onclick="savePayment()">${esc(t('savePayment'))}</button>`);
+    <button class="btn btn-green" onclick="savePayment()"><i class="ti ti-check"></i>${esc(t('savePayment'))}</button>`);
 }
 function setPayAmount(v){const el=document.getElementById('pay-amt');el.value=v;document.getElementById('pay-err').textContent=''}
 function savePayment(){
